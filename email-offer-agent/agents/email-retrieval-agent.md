@@ -33,6 +33,7 @@ Before retrieving any email:
 
 1. Build the Gmail search query:
    - Start with `DEFAULT_GMAIL_QUERY`.
+   - If `DEFAULT_GMAIL_QUERY` does not already contain a `newer_than:` clause, append `newer_than:{DEFAULT_EMAIL_LOOKBACK_DAYS}d` to bound the look-back window.
    - If `DEFAULT_ALLOWED_SENDERS` is non-empty, add `from:(sender1 OR sender2 ...)` to the query.
    - If `DEFAULT_EXCLUDED_SENDERS` is non-empty, add `-from:(sender1 OR sender2 ...)` to the query.
 
@@ -40,12 +41,12 @@ Before retrieving any email:
 
 3. For each matched email, retrieve the full message (headers + body text + HTML + inline attachments).
 
-4. Collect the following fields from each email:
+4. Collect the following fields from each email (use these exact output key names so downstream agents receive them unchanged):
    - `id` (Gmail message ID)
    - `threadId`
-   - `from` (sender address)
+   - `sender` (sender address, from the `From` header)
    - `subject`
-   - `date` (received date, normalised to `YYYY-MM-DD`)
+   - `received_date` (received date, normalised to `YYYY-MM-DD`)
    - `bodyText` (plain-text body, if available)
    - `bodyHtml` (HTML body, if available)
    - `inlineImages` (list of base64-encoded or URL-referenced inline images)

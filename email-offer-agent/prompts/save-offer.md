@@ -46,6 +46,7 @@ CREATE TABLE IF NOT EXISTS offers (
   confidence          REAL,
   calendar_recommended INTEGER,
   calendar_reason     TEXT,
+  calendar_event_id   TEXT,
   duplicate_key       TEXT    UNIQUE,
   created_at          TEXT    DEFAULT CURRENT_TIMESTAMP
 );

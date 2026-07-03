@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS offers (
   confidence          REAL,
   calendar_recommended INTEGER,
   calendar_reason     TEXT,
+  calendar_event_id   TEXT,
   duplicate_key       TEXT    UNIQUE,
   created_at          TEXT    DEFAULT CURRENT_TIMESTAMP
 );
@@ -51,6 +52,7 @@ CREATE TABLE IF NOT EXISTS offers (
 Note:
 - `tags`, `conditions_json`, and `locations_json` store JSON-serialised arrays as TEXT.
 - `calendar_recommended` stores `1` (true) or `0` (false).
+- `calendar_event_id` is left `NULL` at insert time and populated later by the Calendar Agent (via `UPDATE`) once a calendar event has been created.
 - `duplicate_key` has a `UNIQUE` constraint to enforce deduplication at the database level.
 
 ---

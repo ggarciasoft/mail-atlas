@@ -53,6 +53,7 @@ From the selected source, extract every field defined in `extraction-schema.json
 If `ANALYZE_EMAIL_IMAGES=true` and `inlineImages` is non-empty:
 - Run `prompts/analyze-email-images.md` on the images.
 - Merge image-extracted fields into the record (fill only null fields).
+- A `promo_code` returned by image analysis is not part of `extraction-schema.json` (`additionalProperties: false`); fold it into `conditions` or `description` rather than adding a new field.
 - Set `extraction_method = "mixed"` if both sources contributed.
 
 ### Step 4 — Confidence Score

@@ -38,18 +38,23 @@ Verify the offer record has all required fields from `extraction-schema.json`:
 - If `valid_until` is in the past: lower confidence by `0.10` and set `calendar_recommended = false`.
 - If `REQUIRE_EXPIRATION_DATE_FOR_CALENDAR=true` and `valid_until` is null: set `calendar_recommended = false`.
 
-### Step 4 — Category Validation
+### Step 4 — Personal Email Guard
+
+- Evaluate the classifier-assigned `category` **before** the category remapping in Step 5 runs (otherwise `"unknown"` would already have been rewritten to `"other"` and this guard could never fire).
+- If the offer's `category` is `"unknown"` and `tags` is empty: mark as `DISCARD` (likely a personal email that bypassed the classifier).
+
+### Step 5 — Category Validation
 
 - `category` must match one of the values in `DEFAULT_CATEGORIES`.
 - If it does not: map to the closest value or set `"other"`. Lower confidence by `0.05`.
 
-### Step 5 — Discount Type Validation
+### Step 6 — Discount Type Validation
 
 - `discount_type` must be one of the enum values in `extraction-schema.json`.
 - If `discount_type = "percentage"`: confirm `discount_value` contains a numeric percentage.
 - If `discount_type = "fixed_amount"`: confirm `currency` is present (log a warning if not, but do not discard).
 
-### Step 6 — Deduplication
+### Step 7 — Deduplication
 
 Build `duplicate_key`:
 ```
@@ -57,10 +62,6 @@ lowercase(merchant) + "|" + lowercase(offer_title) + "|" + (valid_until or "noda
 ```
 - Check against the existing database (via the Database Agent or by querying the database directly).
 - If a matching `duplicate_key` already exists: mark as `DUPLICATE` and skip.
-
-### Step 7 — Personal Email Guard
-
-- If the offer's `category` is `"unknown"` and `tags` is empty: mark as `DISCARD` (likely a personal email that bypassed the classifier).
 
 ---
 

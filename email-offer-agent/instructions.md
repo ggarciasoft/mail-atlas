@@ -84,11 +84,13 @@ Each agent must emit a structured log line for every email processed:
 {
   "agent": "<agent-name>",
   "source_email_id": "<id>",
-  "status": "processed | skipped | error | duplicate",
+  "status": "retrieved | processed | skipped | error | duplicate | invalid",
   "reason": "<human-readable explanation>",
   "confidence": 0.0
 }
 ```
+
+Agents that produce a decision label instead of a processing status (for example the Offer Classification Agent's `IS_OFFER` / `NOT_OFFER`, or the Offer Validation Agent's `SAVE_AND_CALENDAR` / `SAVE_ONLY` / `DUPLICATE` / `DISCARD` / `INVALID`) may log that label in place of `status`.
 
 ---
 

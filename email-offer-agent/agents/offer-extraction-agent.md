@@ -51,6 +51,7 @@ If `ANALYZE_EMAIL_IMAGES=true` and `inlineImages` is non-empty:
 - Pass the images to the **Image Analysis Agent**.
 - Receive an `imageExtractionResult` object.
 - Merge image-extracted fields into the current offer record. Prefer text/HTML values over image values when both are present.
+- The image result may include a `promo_code`, which is **not** a field in `extraction-schema.json` (the schema sets `additionalProperties: false`). Do not add it as a top-level field; instead fold it into `conditions` (e.g. `"Use promo code FLASH30"`) or `description`.
 - Update `extraction_method` to `"mixed"` if both sources contributed.
 
 ### Step 4 — Confidence Scoring

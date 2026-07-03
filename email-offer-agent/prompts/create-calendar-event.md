@@ -70,7 +70,11 @@ For each approved offer:
 
 Call the Calendar MCP `create_event` tool with the event payload.
 
-Store the returned `calendarEventId` in the database (update the `offers` row if a `calendar_event_id` column is available, or log it separately).
+Store the returned `calendarEventId` in the database by updating the matching offer row (the `offers` table has a `calendar_event_id` column):
+
+```sql
+UPDATE offers SET calendar_event_id = ? WHERE duplicate_key = ?;
+```
 
 ---
 

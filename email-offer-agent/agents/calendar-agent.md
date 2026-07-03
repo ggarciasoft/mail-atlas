@@ -79,7 +79,11 @@ Example event title:
 
 ## Calendar MCP Call
 
-Use the Calendar MCP `create_event` (or equivalent) tool with the constructed event payload. Store the returned `calendarEventId` alongside the offer record (update the database row if possible).
+Use the Calendar MCP `create_event` (or equivalent) tool with the constructed event payload. Store the returned `calendarEventId` on the matching offer record by updating the database (the `offers` table has a `calendar_event_id` column):
+
+```sql
+UPDATE offers SET calendar_event_id = ? WHERE duplicate_key = ?;
+```
 
 ---
 

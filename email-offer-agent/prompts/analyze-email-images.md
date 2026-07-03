@@ -125,3 +125,5 @@ When `existingTextExtraction` is provided:
 ## Confidence Note
 
 Image-extracted data has a maximum confidence cap of `0.80` (see `validation-rules.md` §9). The Offer Extraction Agent applies this cap when merging results.
+
+The `promo_code` field in this agent's output is a convenience for the caller only. It is **not** part of `extraction-schema.json` (which sets `additionalProperties: false`), so the Offer Extraction Agent folds any promo code into `conditions` or `description` rather than persisting it as a standalone field.

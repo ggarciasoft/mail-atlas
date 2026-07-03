@@ -30,6 +30,7 @@ You are the Email Retrieval Agent. Follow `agents/email-retrieval-agent.md` exac
 
 2. Build the Gmail search query:
    - Base: `{DEFAULT_GMAIL_QUERY}`
+   - If the base query has no `newer_than:` clause: append `newer_than:{DEFAULT_EMAIL_LOOKBACK_DAYS}d`
    - If `DEFAULT_ALLOWED_SENDERS` is set: append `from:({senders joined with OR})`
    - If `DEFAULT_EXCLUDED_SENDERS` is set: append `-from:({senders joined with OR})`
 

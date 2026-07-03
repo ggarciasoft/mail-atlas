@@ -48,28 +48,29 @@ If a required field is missing:
 - If `valid_until` is in the past: lower confidence by `0.10`, set `calendar_recommended = false`.
 - If `REQUIRE_EXPIRATION_DATE_FOR_CALENDAR=true` and `valid_until` is null: set `calendar_recommended = false`.
 
-### Check 4 — Category Validation
+### Check 4 — Personal Email Guard
+
+Evaluate the classifier-assigned `category` **before** the remapping in Check 5.
+If `category = "unknown"` AND `tags` is empty → mark `DISCARD`.
+
+### Check 5 — Category Validation
 
 - Must be one of `DEFAULT_CATEGORIES` values.
 - If not: map to the closest valid value or use `"other"`. Lower confidence by `0.05`.
 
-### Check 5 — Discount Type Validation
+### Check 6 — Discount Type Validation
 
 - Must be one of: `percentage | fixed_amount | cashback | points | free_item | financing | other`.
 - If `percentage`: verify `discount_value` contains a `%` character.
 - If `fixed_amount`: warn if `currency` is null (do not discard).
 
-### Check 6 — Deduplication
+### Check 7 — Deduplication
 
 Compute `duplicate_key`:
 ```
 lowercase(merchant) + "|" + lowercase(offer_title) + "|" + (valid_until or "nodate") + "|" + lowercase(sender)
 ```
 Query the database for an existing row with the same key. If found → mark `DUPLICATE`.
-
-### Check 7 — Personal Email Guard
-
-If `category = "unknown"` AND `tags` is empty → mark `DISCARD`.
 
 ---
 
