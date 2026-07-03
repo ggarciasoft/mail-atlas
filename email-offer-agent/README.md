@@ -16,6 +16,8 @@ email-offer-agent/
   instructions.md              ← global agent behavior rules
   extraction-schema.json       ← JSON schema for extracted offers
   validation-rules.md          ← validation rules applied before saving
+  docs/
+    configure-gmail-mcp.md     ← step-by-step Gmail MCP setup guide
   agents/
     email-retrieval-agent.md
     offer-classification-agent.md
@@ -77,6 +79,8 @@ In your AI IDE, add the Gmail MCP server to your MCP configuration:
 ```
 
 Obtain OAuth credentials from the [Google Cloud Console](https://console.cloud.google.com/) with the `https://www.googleapis.com/auth/gmail.readonly` scope only.
+
+For detailed, step-by-step instructions on creating OAuth credentials, obtaining a refresh token, wiring up the MCP server in your IDE, and troubleshooting, see [`docs/configure-gmail-mcp.md`](./docs/configure-gmail-mcp.md).
 
 ### 3. Connect Calendar MCP
 

@@ -79,7 +79,7 @@ Weekly Summary Agent            (on demand)
 
    Review every value in `.env`, especially `DEFAULT_GMAIL_QUERY`, the confidence thresholds, and the safety flags (`ALLOW_EMAIL_MODIFICATION`, `ALLOW_EMAIL_DELETE`, `ALLOW_AUTO_SEND_EMAIL` — keep all three `false`).
 
-2. **Connect the Gmail and Google Calendar MCP servers** in your AI IDE. Use read-only scopes where possible.
+2. **Connect the Gmail and Google Calendar MCP servers** in your AI IDE. Use read-only scopes where possible. For a detailed Gmail MCP setup walkthrough, see [`email-offer-agent/docs/configure-gmail-mcp.md`](./email-offer-agent/docs/configure-gmail-mcp.md).
 
 3. **Run the workflow** by opening `email-offer-agent/instructions.md` in your AI IDE and asking the agent to process your promotional emails using the agents in `agents/`.
 
