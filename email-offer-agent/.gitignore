@@ -1,0 +1,27 @@
+# Environment variables — never commit real credentials
+.env
+
+# Local database and exports (runtime artifacts)
+data/*.sqlite
+data/*.db
+exports/*.json
+exports/*.csv
+
+# OS artefacts
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node (if any tooling is added later)
+node_modules/
+
+# Python (if any tooling is added later)
+__pycache__/
+*.pyc
+*.pyo
+.venv/

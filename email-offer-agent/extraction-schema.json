@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OfferRecord",
+  "description": "Structured representation of a promotional offer extracted from an email.",
+  "type": "object",
+  "required": [
+    "source_email_id",
+    "sender",
+    "subject",
+    "received_date",
+    "merchant",
+    "offer_title",
+    "category",
+    "extraction_method",
+    "confidence",
+    "duplicate_key"
+  ],
+  "properties": {
+    "source_email_id": {
+      "type": "string",
+      "description": "The unique message ID provided by the Gmail MCP (e.g. '18f3a2c1d4e5b6a7')."
+    },
+    "sender": {
+      "type": "string",
+      "description": "Email address of the sender, e.g. 'offers@merchant.com'."
+    },
+    "subject": {
+      "type": "string",
+      "description": "Subject line of the email."
+    },
+    "received_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date the email was received, formatted as YYYY-MM-DD."
+    },
+    "merchant": {
+      "type": "string",
+      "description": "Name of the merchant, brand, or issuer behind the offer."
+    },
+    "offer_title": {
+      "type": "string",
+      "description": "Short human-readable title of the offer, e.g. '20% off all electronics'."
+    },
+    "description": {
+      "type": ["string", "null"],
+      "description": "Longer description of the offer. May be null if only extracted from an image."
+    },
+    "category": {
+      "type": "string",
+      "description": "One of the configured DEFAULT_CATEGORIES values (bank, credit_card, retail, restaurant, travel, airline, hotel, telecom, subscription, event)."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of tags from DEFAULT_TAGS that apply to this offer."
+    },
+    "valid_from": {
+      "type": ["string", "null"],
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+      "description": "Start date of the offer validity, formatted as YYYY-MM-DD, or null if unknown."
+    },
+    "valid_until": {
+      "type": ["string", "null"],
+      "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+      "description": "Expiration date of the offer, formatted as YYYY-MM-DD, or null if unknown."
+    },
+    "discount_type": {
+      "type": "string",
+      "enum": [
+        "percentage",
+        "fixed_amount",
+        "cashback",
+        "points",
+        "free_item",
+        "financing",
+        "other"
+      ],
+      "description": "Type of discount or benefit."
+    },
+    "discount_value": {
+      "type": ["string", "null"],
+      "description": "Raw discount value as extracted (e.g. '20%', '$10', '500 points'). Null if not determinable."
+    },
+    "currency": {
+      "type": ["string", "null"],
+      "description": "ISO 4217 currency code (e.g. 'USD', 'EUR') if applicable. Null otherwise."
+    },
+    "conditions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of conditions, restrictions, or terms of the offer."
+    },
+    "locations": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Physical or online locations where the offer is valid (store names, URLs, regions)."
+    },
+    "url": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "description": "Primary call-to-action or redemption URL. Null if not present."
+    },
+    "extraction_method": {
+      "type": "string",
+      "enum": ["text", "html", "image", "mixed"],
+      "description": "Method used to extract offer data: text-only, HTML parsing, image analysis, or a combination."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Confidence score (0.0–1.0) indicating extraction reliability. Scores below MIN_CONFIDENCE_TO_SAVE must not be saved."
+    },
+    "calendar_recommended": {
+      "type": "boolean",
+      "description": "Whether a calendar event should be created for this offer."
+    },
+    "calendar_reason": {
+      "type": "string",
+      "description": "Human-readable explanation of why a calendar event is or is not recommended."
+    },
+    "duplicate_key": {
+      "type": "string",
+      "description": "Deduplication key built from merchant + offer_title + valid_until + sender. Used to prevent duplicate database rows."
+    }
+  },
+  "additionalProperties": false
+}
