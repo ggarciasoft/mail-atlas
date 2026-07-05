@@ -9,6 +9,7 @@ Create Google Calendar events for validated offers that have `calendar_recommend
 ## Setup
 
 Variables used:
+- `CREATE_CALENDAR_EVENTS` (default: `false` — calendar step is opt-in)
 - `MIN_CONFIDENCE_TO_CREATE_CALENDAR` (default: `0.85`)
 - `REQUIRE_EXPIRATION_DATE_FOR_CALENDAR` (default: `true`)
 - `ASK_CONFIRMATION_BEFORE_CALENDAR_EVENTS` (default: `true`)
@@ -20,7 +21,7 @@ Variables used:
 
 ## Instructions
 
-You are the Calendar Agent. Follow `agents/calendar-agent.md` exactly.
+You are the Calendar Agent. Follow `.cursor/agents/calendar-agent.md` exactly. Only run when `CREATE_CALENDAR_EVENTS=true` or the user explicitly requested calendar creation.
 
 ### Step 1 — Filter Eligible Offers
 

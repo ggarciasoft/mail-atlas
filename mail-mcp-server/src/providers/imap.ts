@@ -15,6 +15,8 @@ import type {
 import { MailMcpError } from "../util/errors.js";
 import { logger } from "../util/logger.js";
 import { withRetry } from "../util/retry.js";
+import { buildImapTlsOptions } from "../util/tls.js";
+import { wrapImapError } from "../util/imap-errors.js";
 
 /**
  * Read-only IMAP adapter. Works against any standard IMAP host (Gmail, Outlook,
@@ -43,9 +45,14 @@ export class ImapProvider implements MailProvider {
       port: this.cfg.port,
       secure: this.cfg.secure,
       auth: { user: this.cfg.user, pass: this.cfg.auth.password },
+      tls: buildImapTlsOptions(),
       logger: false,
     });
-    await client.connect();
+    try {
+      await client.connect();
+    } catch (err) {
+      wrapImapError(err, `${this.cfg.host}:${this.cfg.port}`);
+    }
     return client;
   }
 

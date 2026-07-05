@@ -79,13 +79,19 @@ npm install
 npm run build
 ```
 
-> **Corporate TLS note.** If `npm install` or the server fails with
-> `UNABLE_TO_VERIFY_LEAF_SIGNATURE` (a corporate CA that Node doesn't trust by default),
-> set `NODE_OPTIONS=--use-system-ca` for any Node/npm command:
+> **Corporate TLS note.** If `npm install` or HTTPS API calls fail with
+> `UNABLE_TO_VERIFY_LEAF_SIGNATURE`, set `NODE_OPTIONS=--use-system-ca` for Node/npm:
 >
 > ```powershell
 > $env:NODE_OPTIONS="--use-system-ca"; npm install
 > ```
+>
+> **IMAP-specific TLS note.** `--use-system-ca` fixes most HTTPS issues but **does not
+> always fix IMAP** (port 993). Antivirus "mail shield" products (e.g. Norton) often
+> intercept IMAP with a certificate Node rejects, while the Gmail API / Graph adapters
+> still work over HTTPS. If live IMAP tests fail with `unable to verify the first
+> certificate`, prefer the **Gmail API provider** for Gmail instead of IMAP, or see
+> [Troubleshooting](#troubleshooting) below.
 
 ---
 
@@ -214,6 +220,32 @@ Read-only; skipped unless explicitly enabled:
 ```powershell
 $env:MAIL_MCP_LIVE="1"; $env:NODE_OPTIONS="--use-system-ca"; npm test
 ```
+
+If only the **IMAP** account fails while **Gmail API** passes, see [Troubleshooting](#troubleshooting).
+
+---
+
+## Troubleshooting
+
+### `unable to verify the first certificate` on IMAP only
+
+Symptom: live tests or IMAP connections fail with this error, but Gmail API / Graph work
+fine even with `NODE_OPTIONS=--use-system-ca`.
+
+Cause: antivirus **mail shield** software (Norton, etc.) intercepts IMAP on port 993 and
+presents its own certificate. Node rejects it because the signing CA is not in the trust
+store (Norton may even label it "Untrusted Root").
+
+**Recommended fixes (in order):**
+
+1. **Use the Gmail API provider for Gmail** instead of IMAP — add a `"provider": "gmail"`
+   account in `mail-mcp.config.json` (your live tests already show this works).
+2. **Disable SSL/TLS scanning for email** in your antivirus, or add an exception for
+   `imap.gmail.com` (or your IMAP host).
+3. **Add the signing CA** via `MAIL_MCP_TLS_CA_FILE=/path/to/root.pem` or Node's
+   `NODE_EXTRA_CA_CERTS` (export the CA from your AV/corporate trust store).
+4. **Local dev only:** `MAIL_MCP_TLS_INSECURE=1` skips IMAP certificate verification
+   (insecure — never use in production).
 
 ---
 

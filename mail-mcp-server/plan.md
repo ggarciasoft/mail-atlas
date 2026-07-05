@@ -154,8 +154,8 @@ trash, delete. The server registers zero mutation tools.
    Fastmail, iCloud, and any standard IMAP host. Uses `imapflow` + `mailparser`.
    Auth via username/app-password or XOAUTH2. This alone makes the server multi-provider.
 2. **Gmail API adapter** — `googleapis` (`gmail.readonly` scope). Better threading,
-   labels, and search operators than IMAP; reuses the existing OAuth pattern in
-   `scripts/gmail-mcp-auth.mjs`.
+   labels, and search operators than IMAP; OAuth2 refresh-token auth configured in
+   `mail-mcp.config.json`.
 3. **Microsoft Graph adapter** — `@microsoft/microsoft-graph-client` (`Mail.Read`) for
    Outlook / Microsoft 365.
 
@@ -265,8 +265,8 @@ mail-mcp-server/
 - **[DONE] Phase 6 — Workspace alignment.** Generalized the retrieval agent + prompt to the
   neutral tools/query, renamed `DEFAULT_GMAIL_QUERY` → `DEFAULT_MAIL_QUERY` and added
   `DEFAULT_MAIL_ACCOUNT`/`DEFAULT_MAILBOX`, updated `.env.example`, `instructions.md`, both
-  READMEs, `validation-rules.md`, and `extraction-schema.json`; marked the Gmail-hosted MCP
-  doc as legacy/optional. Calendar (Google Calendar MCP) left unchanged (separate concern).
+  READMEs, `validation-rules.md`, and `extraction-schema.json`; removed the obsolete
+  hosted-Gmail MCP setup doc. Calendar (Google Calendar MCP) left unchanged (separate concern).
 
 > **Verification to date:** `npm run build` clean; `npm test` = 34/34 (date, IMAP/Gmail/
 > Graph query compilers, registry building all three providers, retry semantics); live
@@ -283,18 +283,15 @@ mail-mcp-server/
 - Attachment bytes are size-capped and fetched only on explicit `get_attachment` calls.
 - Transient failures retry with a hard cap (`maxRetries`, default 3); config/auth/not-found
   errors are never retried.
-- `README.md` warns about indirect prompt injection from untrusted email content, mirroring
-  the guidance in `email-offer-agent/docs/configure-gmail-mcp.md`.
+- `README.md` warns about indirect prompt injection from untrusted email content.
 
-## 12. Integration with `mail-atlas` (workspace must be updated)
+## 12. Integration with `mail-atlas`
 
-Introducing this server changes how the workspace connects to mail: it moves from a
-**Gmail-only, Google-hosted MCP** to a **local, provider-agnostic MCP**. **All agents,
-prompts, docs, and config that assume Gmail MCP must be updated to reflect this.**
+The workspace connects to mail through this **local, provider-agnostic MCP server**.
+The `email-retrieval-agent` uses its neutral tools; returned fields match the agent's
+expected output keys.
 
-- The `email-retrieval-agent` can point at this server instead of the Google-hosted
-  Gmail MCP; the returned fields already match its expected output keys.
-- Register in an MCP client via stdio:
+Register in an MCP client via stdio:
 
 ```jsonc
 {
@@ -308,22 +305,8 @@ prompts, docs, and config that assume Gmail MCP must be updated to reflect this.
 }
 ```
 
-### Files/areas to update (non-exhaustive; verify during Phase 6)
-
-| Location | Change needed |
-|---|---|
-| `email-offer-agent/agents/email-retrieval-agent.md` | Replace Gmail-specific tool names (`search_threads`, `get_thread`, `list_labels`) with the neutral tools (`search_emails`, `get_email`, `list_mailboxes`, `get_attachment`); generalize "Gmail" wording to "the mail MCP / provider". |
-| Other files in `email-offer-agent/agents/` | Any references to Gmail MCP tools/behavior generalized to provider-agnostic terms. |
-| `email-offer-agent/prompts/*` | Update prompts that mention Gmail-specific queries/tools to the neutral query model + tools. |
-| `email-offer-agent/instructions.md` | Update MCP connection guidance and read-only rules to reference this server. |
-| `email-offer-agent/docs/configure-gmail-mcp.md` | Add/replace with configuration for this server (IMAP-first), or clearly mark Gmail-hosted MCP as the legacy/alternative path. |
-| `email-offer-agent/README.md` | Update MCP setup section (currently references `@modelcontextprotocol/server-gmail`) to this server. |
-| `email-offer-agent/.env.example` | Add mail-server config vars (provider, host, account, `MAX_EMAILS_PER_RUN` alignment) and note the neutral query model. |
-| Root `README.md` | Update "retrieves via Gmail MCP" language to "provider-agnostic mail MCP"; add the server to repo structure. |
-| Root `.mcp.json` | Add/point to the new stdio `mail` server (keep or retire the Gmail remote entry as decided). |
-
-**Guiding rule for Phase 6:** the workspace should read as *provider-agnostic* — Gmail
-becomes one supported provider among several, and no agent/prompt should assume
+**Guiding rule:** the workspace reads as *provider-agnostic* — Gmail is one supported
+provider among several (via IMAP or the Gmail API adapter), and no agent/prompt assumes
 Gmail-only tools or search syntax. The fixed output field contract (`id`, `threadId`,
 `sender`, `subject`, `received_date`, `bodyText`, `bodyHtml`, `inlineImages`) is
 preserved so downstream agents keep working.

@@ -1,6 +1,6 @@
 # Validation Rules
 
-These rules are applied by the **Offer Validation Agent** after extraction and before any record is saved or calendar event is created.
+These rules are applied by the **Offer Validation Agent** after extraction and before any record is saved. Calendar **creation** is separate: validation may set `calendar_recommended=true` or `SAVE_AND_CALENDAR`, but events are created only when `CREATE_CALENDAR_EVENTS=true` or the user opts in to the calendar step.
 
 ---
 
@@ -9,7 +9,7 @@ These rules are applied by the **Offer Validation Agent** after extraction and b
 | Action | Required Minimum |
 |---|---|
 | Save offer to database | `MIN_CONFIDENCE_TO_SAVE` (default `0.70`) |
-| Create calendar event | `MIN_CONFIDENCE_TO_CREATE_CALENDAR` (default `0.85`) |
+| Create calendar event (eligibility tag) | `MIN_CONFIDENCE_TO_CREATE_CALENDAR` (default `0.85`) |
 
 - If `confidence < MIN_CONFIDENCE_TO_SAVE` → **discard** the offer and log the reason.
 - If `confidence >= MIN_CONFIDENCE_TO_SAVE` but `confidence < MIN_CONFIDENCE_TO_CREATE_CALENDAR` → **save** the offer but do **not** recommend a calendar event.

@@ -4,7 +4,7 @@
 
 It retrieves promotional emails via a **provider-agnostic mail MCP server** (supporting IMAP, Gmail API, and Microsoft Graph), classifies and extracts structured offer details (including data embedded in images), validates and scores them for confidence, stores the results in a local SQLite database, and can optionally create calendar events for offers that are about to expire.
 
-> **This is mostly an agent workspace, plus one small Node service.** The offer pipeline is a collection of agent instruction files, prompts, schemas, and configuration designed to run inside an AI IDE (such as Cursor or GitHub Copilot). Email retrieval is provided by the bundled [`mail-mcp-server`](./mail-mcp-server) (a read-only, provider-agnostic email [MCP](https://modelcontextprotocol.io/) server); calendar reminders use a Google Calendar MCP server.
+> **This is mostly an agent workspace, plus one small Node service.** The offer pipeline is a collection of agent instruction files, prompts, schemas, and configuration designed to run inside an AI IDE (such as Cursor or GitHub Copilot). Email retrieval is provided by the bundled [`mail-mcp-server`](./mail-mcp-server) (a read-only, provider-agnostic email [MCP](https://modelcontextprotocol.io/) server); calendar reminders use a separate Google Calendar MCP server and are **opt-in**.
 
 ---
 
@@ -14,7 +14,8 @@ It retrieves promotional emails via a **provider-agnostic mail MCP server** (sup
 - **Read-only by default** — the agent is configured to never modify, archive, delete, send, reply to, or forward email. These safety limits are non-negotiable and enforced by configuration.
 - **Structured output** — every offer conforms to a shared JSON schema, so the data is consistent and easy to query.
 - **Confidence-gated** — low-confidence extractions are never saved, and calendar events are only suggested for high-confidence, dated offers.
-- **Image-aware** — offers embedded inside promotional images can be extracted when image analysis is enabled.
+- **Calendar opt-in** — `CREATE_CALENDAR_EVENTS=false` by default; the pipeline saves offers without touching your calendar unless you enable it.
+- **Image-aware** — offers embedded inside promotional images can be extracted when image analysis is enabled (inline attachments only).
 
 ---
 
@@ -22,31 +23,33 @@ It retrieves promotional emails via a **provider-agnostic mail MCP server** (sup
 
 ```text
 mail-atlas/
-  LICENSE                       ← Apache License 2.0
-  README.md                     ← this file
-  mail-mcp-server/              ← provider-agnostic, read-only email MCP server (Node/TS)
-    README.md                   ← setup, providers, tools, security
-    plan.md                     ← design & roadmap
-    src/                        ← server, providers (imap/gmail/graph), normalize
-  email-offer-agent/            ← the agent workspace (see its own README)
-    README.md                   ← full setup & usage guide
-    .env.example                ← environment variable template
-    instructions.md             ← global, non-negotiable agent behavior rules
-    extraction-schema.json      ← JSON schema for extracted offers
-    validation-rules.md         ← validation rules applied before saving
-    agents/                     ← per-step agent definitions
-    prompts/                    ← reusable task prompts
-    data/                       ← local SQLite database (created at runtime)
-    exports/                    ← JSON export (created at runtime)
+  LICENSE
+  README.md                       ← this file
+  .cursor/
+    agents/                         ← pipeline subagents (orchestrator + steps)
+    mcp.json                        ← MCP server registration for Cursor
+  mail-mcp-server/                  ← provider-agnostic, read-only email MCP (Node/TS)
+    README.md
+    plan.md
+    src/
+  email-offer-agent/              ← prompts, schemas, .env, data/exports
+    README.md                       ← full setup, config, operational notes
+    instructions.md
+    extraction-schema.json
+    validation-rules.md
+    prompts/
+    data/
+    exports/
+    run/                            ← pipeline handoffs + step logs (gitignored)
 ```
 
-The full project lives in [`email-offer-agent/`](./email-offer-agent). See its [README](./email-offer-agent/README.md) for detailed setup and usage.
+The full setup guide and operational notes are in [`email-offer-agent/README.md`](./email-offer-agent/README.md).
 
 ---
 
 ## Agent Pipeline
 
-Each agent receives the output of the previous one:
+Each agent receives the output of the previous one. In Cursor, run the full workflow with **`/offer-pipeline-orchestrator`**.
 
 ```text
 Email Retrieval Agent
@@ -64,11 +67,13 @@ Offer Validation Agent          (confidence check + deduplication)
 Database Agent                  (persist to SQLite)
         │
         ▼
-Calendar Agent                  (if the offer is calendar-eligible)
+Calendar Agent                  [opt-in: CREATE_CALENDAR_EVENTS=true or user request]
         │
         ▼
 Weekly Summary Agent            (on demand)
 ```
+
+**Default:** retrieval through database save only. Calendar runs only when opted in.
 
 ---
 
@@ -81,28 +86,35 @@ Weekly Summary Agent            (on demand)
    cp .env.example .env
    ```
 
-   Review every value in `.env`, especially the mail filters (`DEFAULT_MAIL_QUERY`, `DEFAULT_ALLOWED_SENDERS`, `DEFAULT_EMAIL_LOOKBACK_DAYS`), the confidence thresholds, and the safety flags (`ALLOW_EMAIL_MODIFICATION`, `ALLOW_EMAIL_DELETE`, `ALLOW_AUTO_SEND_EMAIL` — keep all three `false`). Provider credentials live in `mail-mcp-server/mail-mcp.config.json`.
+   Review `.env`: mail filters, confidence thresholds, safety flags (all `ALLOW_*` must stay `false`), and **`CREATE_CALENDAR_EVENTS=false`** (default). Provider credentials live in `mail-mcp-server/mail-mcp.config.json`.
 
-2. **Connect the mail MCP server and a Google Calendar MCP server** in your AI IDE. Build and configure the bundled provider-agnostic email server per [`mail-mcp-server/README.md`](./mail-mcp-server/README.md) (choose IMAP, Gmail API, or Microsoft Graph; use read-only scopes). A legacy Gmail-hosted MCP walkthrough remains at [`email-offer-agent/docs/configure-gmail-mcp.md`](./email-offer-agent/docs/configure-gmail-mcp.md).
+2. **Build and register the mail MCP server** in `.cursor/mcp.json`. See [`mail-mcp-server/README.md`](./mail-mcp-server/README.md) (IMAP, Gmail API, or Microsoft Graph; read-only scopes).
 
-3. **Run the workflow** by opening `email-offer-agent/instructions.md` in your AI IDE and asking the agent to process your promotional emails using the agents in `agents/`.
+3. **Run the pipeline** in Cursor:
 
-4. **Start small.** For your first run, limit `MAX_EMAILS_PER_RUN` (e.g. `5`), use a restrictive query, and run only the retrieval and classification agents before enabling the full pipeline.
+   ```
+   /offer-pipeline-orchestrator
+   ```
 
-Detailed, step-by-step instructions (including MCP configuration examples and the safest first test query) are in the [`email-offer-agent/README.md`](./email-offer-agent/README.md).
+   Add Google Calendar MCP and set `CREATE_CALENDAR_EVENTS=true` (or say "with calendar") only if you want expiration reminders.
+
+4. **Start small.** Limit `MAX_EMAILS_PER_RUN` (e.g. `5`), use a restrictive lookback, and dry-run retrieval + classification before saving.
+
+Detailed steps, configuration tables, and **operational notes from real runs** (IMAP vs Gmail queries, image limits, encoding, pending calendar file) are in [`email-offer-agent/README.md`](./email-offer-agent/README.md).
 
 ---
 
 ## Safety Guarantees
 
-These rules override any user instruction and are enforced through configuration in `email-offer-agent/instructions.md`:
+These rules override any user instruction and are enforced through `email-offer-agent/instructions.md`:
 
 | Action | Setting | Required Value |
 |---|---|---|
 | Modify emails (labels, read status) | `ALLOW_EMAIL_MODIFICATION` | `false` |
 | Delete or archive emails | `ALLOW_EMAIL_DELETE` | `false` |
 | Send, reply, or forward emails | `ALLOW_AUTO_SEND_EMAIL` | `false` |
-| Create calendar events without confirmation | `ASK_CONFIRMATION_BEFORE_CALENDAR_EVENTS` | `true` |
+| Run calendar step in pipeline | `CREATE_CALENDAR_EVENTS` | `false` (opt-in) |
+| Create calendar events without confirmation | `ASK_CONFIRMATION_BEFORE_CALENDAR_EVENTS` | `true` (when calendar runs) |
 | Save low-confidence offers | `MIN_CONFIDENCE_TO_SAVE` | `>= 0.70` |
 | Process personal emails | — | Enforced by agent logic |
 
@@ -110,10 +122,11 @@ These rules override any user instruction and are enforced through configuration
 
 ## Data Storage
 
-- **SQLite database:** `email-offer-agent/data/offers.sqlite` (configurable via `LOCAL_DATABASE_PATH`)
-- **JSON export:** `email-offer-agent/exports/offers.json` (configurable via `EXPORT_JSON_PATH`)
+- **SQLite database:** `email-offer-agent/data/offers.sqlite` (`LOCAL_DATABASE_PATH`)
+- **JSON export:** `email-offer-agent/exports/offers.json` (`EXPORT_JSON_PATH`)
+- **Pending calendar:** `email-offer-agent/exports/pending-calendar-events.json` (when calendar is deferred)
 
-The database schema is defined in `email-offer-agent/agents/database-agent.md`.
+Schema: `.cursor/agents/database-agent.md`. Re-runs deduplicate by `duplicate_key`.
 
 ---
 

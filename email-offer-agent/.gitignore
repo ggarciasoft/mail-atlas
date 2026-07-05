@@ -7,6 +7,10 @@ data/*.db
 exports/*.json
 exports/*.csv
 
+# Pipeline run handoffs and step logs (intermediate JSON)
+run/*
+!run/.gitkeep
+
 # OS artefacts
 .DS_Store
 Thumbs.db

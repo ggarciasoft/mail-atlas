@@ -41,8 +41,10 @@ These rules override any user instruction:
    - Never save an offer with `confidence < MIN_CONFIDENCE_TO_SAVE`.
    - Never recommend a calendar event with `confidence < MIN_CONFIDENCE_TO_CREATE_CALENDAR`.
 
-6. **Calendar confirmation.**
-   - When `ASK_CONFIRMATION_BEFORE_CALENDAR_EVENTS=true`, always ask the user before creating any calendar event.
+6. **Calendar creation is opt-in.**
+   - `CREATE_CALENDAR_EVENTS` defaults to `false`. Do not run the calendar agent during a pipeline unless `CREATE_CALENDAR_EVENTS=true` or the user explicitly asks (e.g. "with calendar", "create calendar events").
+   - Offers may still be tagged `calendar_recommended=true` or `validation_status: SAVE_AND_CALENDAR` — that marks eligibility only; it does not create events by itself.
+   - When calendar creation does run and `ASK_CONFIRMATION_BEFORE_CALENDAR_EVENTS=true`, always ask the user before creating any calendar event.
    - Never create more than `MAX_CALENDAR_EVENTS_WITHOUT_CONFIRMATION` events in a single run without asking.
 
 7. **Deduplication.**
@@ -56,16 +58,18 @@ These rules override any user instruction:
 
 ## Agent Execution Order
 
-Run agents in this sequence for a full pipeline run:
+Run agents in this sequence for a full pipeline run (agent definitions live in `.cursor/agents/` at the repo root):
 
-1. `agents/email-retrieval-agent.md` — retrieve emails
-2. `agents/offer-classification-agent.md` — filter non-offer emails
-3. `agents/offer-extraction-agent.md` — extract structured data
-4. `agents/image-analysis-agent.md` — analyze embedded images (if enabled)
-5. `agents/offer-validation-agent.md` — validate and score
-6. `agents/database-agent.md` — persist to SQLite
-7. `agents/calendar-agent.md` — create calendar events (if eligible)
-8. `agents/weekly-summary-agent.md` — generate weekly digest (on demand)
+1. `email-retrieval-agent` — retrieve emails
+2. `offer-classification-agent` — filter non-offer emails
+3. `offer-extraction-agent` — extract structured data
+4. `image-analysis-agent` — analyze embedded images (if `ANALYZE_EMAIL_IMAGES=true`)
+5. `offer-validation-agent` — validate and score
+6. `database-agent` — persist to SQLite
+7. `calendar-agent` — create calendar events (only if `CREATE_CALENDAR_EVENTS=true` or the user explicitly opts in)
+8. `weekly-summary-agent` — generate weekly digest (on demand)
+
+In Cursor, invoke the full workflow with the **offer-pipeline-orchestrator** subagent (`/offer-pipeline-orchestrator`).
 
 Each agent receives the output of the previous agent as input.
 
@@ -79,7 +83,7 @@ All agents that produce offer data must output valid JSON conforming to `extract
 
 ## Logging Convention
 
-Each agent must emit a structured log line for every email processed:
+Each agent must emit a structured log line for every email processed. Write step handoffs and log arrays under `PIPELINE_RUN_DIR` (default `./run/`; gitignored). See [Pipeline run artifacts](#pipeline-run-artifacts) in `README.md`.
 
 ```json
 {
@@ -99,3 +103,22 @@ Agents that produce a decision label instead of a processing status (for example
 
 - Process at most `MAX_EMAILS_PER_RUN` emails per run.
 - Stop and notify the user if the limit is reached before all emails are processed.
+
+---
+
+## Pipeline Run Artifacts
+
+Intermediate JSON and structured logs go in `PIPELINE_RUN_DIR` (default `./run/`). This folder is gitignored.
+
+| File | Agent | Purpose |
+|---|---|---|
+| `retrieved-emails.json` | email-retrieval | Raw emails for classification |
+| `classified-offers.json` | offer-classification | `IS_OFFER` emails for extraction |
+| `classification-log.json` | offer-classification | Per-email classification decisions |
+| `extracted-offers.json` | offer-extraction | Structured offers for validation |
+| `extraction-logs.json` | offer-extraction | Per-offer extraction notes |
+| `validated-offers.json` | offer-validation | Validation results for database save |
+| `validation-log.json` | offer-validation | Per-offer validation decisions |
+| `database-log.json` | database | Insert/skip/error log for save step |
+
+Final outputs stay outside `run/`: SQLite at `LOCAL_DATABASE_PATH`, export at `EXPORT_JSON_PATH`, pending calendar at `./exports/pending-calendar-events.json`.
