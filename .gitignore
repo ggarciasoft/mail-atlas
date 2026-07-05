@@ -1,0 +1,3 @@
+# Cursor MCP config — contains OAuth secrets
+.cursor/mcp.json
+.cursor/gmail-oauth-client-info.json

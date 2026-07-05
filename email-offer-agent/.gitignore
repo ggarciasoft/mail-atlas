@@ -25,3 +25,4 @@ __pycache__/
 *.pyc
 *.pyo
 .venv/
+*.com.json

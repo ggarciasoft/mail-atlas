@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+
+# Local secrets / config
+.env
+.env.*
+!.env.example
+mail-mcp.config.json
+!mail-mcp.config.example.json

@@ -1,0 +1,41 @@
+{
+  "defaultAccount": "personal",
+  "maxEmailsPerRun": 50,
+  "maxAttachmentBytes": 10485760,
+  "accounts": [
+    {
+      "id": "personal",
+      "provider": "imap",
+      "host": "imap.gmail.com",
+      "port": 993,
+      "secure": true,
+      "user": "${IMAP_USER}",
+      "auth": {
+        "type": "password",
+        "password": "${IMAP_PASSWORD}"
+      }
+    },
+    {
+      "id": "gmail-api",
+      "provider": "gmail",
+      "user": "you@gmail.com",
+      "auth": {
+        "type": "oauth",
+        "clientId": "${GMAIL_CLIENT_ID}",
+        "clientSecret": "${GMAIL_CLIENT_SECRET}",
+        "refreshToken": "${GMAIL_REFRESH_TOKEN}"
+      }
+    },
+    {
+      "id": "work",
+      "provider": "graph",
+      "userId": "${GRAPH_USER_ID}",
+      "auth": {
+        "type": "client_credentials",
+        "tenantId": "${GRAPH_TENANT_ID}",
+        "clientId": "${GRAPH_CLIENT_ID}",
+        "clientSecret": "${GRAPH_CLIENT_SECRET}"
+      }
+    }
+  ]
+}

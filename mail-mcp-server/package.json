@@ -1,0 +1,38 @@
+{
+  "name": "mail-mcp-server",
+  "version": "0.1.0",
+  "description": "Provider-agnostic, read-only email retrieval MCP server (Node.js).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "mail-mcp-server": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -w -p tsconfig.json",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.13.1",
+    "@microsoft/microsoft-graph-client": "^3.0.7",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "dotenv": "^16.4.5",
+    "googleapis": "^173.0.0",
+    "imapflow": "^1.0.164",
+    "mailparser": "^3.7.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/mailparser": "^3.4.4",
+    "@types/node": "^22.7.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
