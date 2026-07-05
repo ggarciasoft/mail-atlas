@@ -262,9 +262,11 @@ mail-mcp-server/
   transient errors only, applied to all provider network ops; attachment size cap;
   stderr structured logging; `README.md` with per-provider setup + prompt-injection
   warning; env-gated live integration test matrix.
-- **Phase 6 — Workspace alignment.** Update every affected agent, prompt, doc, and
-  config in `mail-atlas` so the whole workspace reflects this new provider-agnostic
-  server (see §12).
+- **[DONE] Phase 6 — Workspace alignment.** Generalized the retrieval agent + prompt to the
+  neutral tools/query, renamed `DEFAULT_GMAIL_QUERY` → `DEFAULT_MAIL_QUERY` and added
+  `DEFAULT_MAIL_ACCOUNT`/`DEFAULT_MAILBOX`, updated `.env.example`, `instructions.md`, both
+  READMEs, `validation-rules.md`, and `extraction-schema.json`; marked the Gmail-hosted MCP
+  doc as legacy/optional. Calendar (Google Calendar MCP) left unchanged (separate concern).
 
 > **Verification to date:** `npm run build` clean; `npm test` = 34/34 (date, IMAP/Gmail/
 > Graph query compilers, registry building all three providers, retry semantics); live

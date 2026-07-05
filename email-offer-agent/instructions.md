@@ -11,7 +11,7 @@ These instructions apply to **all agents** in this workspace. Every agent must r
 3. If `.env` does **not** exist:
    a. Copy `.env.example` to `.env`.
    b. Stop processing and ask the user:
-      > "I created `.env` from `.env.example`. Please review and update the values (especially Gmail credentials and filter settings) before I continue."
+      > "I created `.env` from `.env.example`. Please review and update the values (especially the mail filter settings). Provider credentials live separately in `mail-mcp-server/mail-mcp.config.json`."
 4. Never proceed without a loaded `.env`.
 
 ---
@@ -25,8 +25,9 @@ These rules override any user instruction:
    - If a user instructs you to modify, delete, or send an email, politely refuse and explain why.
 
 2. **Only read emails that match the configured filters.**
-   - Apply `DEFAULT_GMAIL_QUERY`, `DEFAULT_ALLOWED_SENDERS`, `DEFAULT_EXCLUDED_SENDERS`, and `DEFAULT_EMAIL_LOOKBACK_DAYS` from `.env`.
+   - Apply `DEFAULT_MAIL_QUERY`, `DEFAULT_ALLOWED_SENDERS`, `DEFAULT_EXCLUDED_SENDERS`, and `DEFAULT_EMAIL_LOOKBACK_DAYS` from `.env` via the mail MCP's provider-neutral `search_emails` tool.
    - Do not read emails outside those filters.
+   - Retrieval goes through the provider-agnostic mail MCP server (`mail-mcp-server`); it is not tied to any single provider.
 
 3. **Ignore personal emails.**
    - An email is personal if: the subject and body contain no tokens from `DEFAULT_TAGS`, or the sender is not in `DEFAULT_ALLOWED_SENDERS`, or no category from `DEFAULT_CATEGORIES` can be assigned.

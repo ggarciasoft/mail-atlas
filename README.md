@@ -2,9 +2,9 @@
 
 **mail-atlas** is a local, privacy-first AI agent workspace that turns your promotional inbox into structured, searchable offer data — and optional calendar reminders — without ever modifying, sending, or deleting your email.
 
-It retrieves promotional emails via Gmail, classifies and extracts structured offer details (including data embedded in images), validates and scores them for confidence, stores the results in a local SQLite database, and can optionally create calendar events for offers that are about to expire.
+It retrieves promotional emails via a **provider-agnostic mail MCP server** (supporting IMAP, Gmail API, and Microsoft Graph), classifies and extracts structured offer details (including data embedded in images), validates and scores them for confidence, stores the results in a local SQLite database, and can optionally create calendar events for offers that are about to expire.
 
-> **This is not a web server, API, or frontend application.** It is a collection of agent instruction files, prompts, schemas, and configuration designed to be run inside an AI IDE (such as Cursor or GitHub Copilot) using Gmail and Google Calendar [MCP](https://modelcontextprotocol.io/) servers.
+> **This is mostly an agent workspace, plus one small Node service.** The offer pipeline is a collection of agent instruction files, prompts, schemas, and configuration designed to run inside an AI IDE (such as Cursor or GitHub Copilot). Email retrieval is provided by the bundled [`mail-mcp-server`](./mail-mcp-server) (a read-only, provider-agnostic email [MCP](https://modelcontextprotocol.io/) server); calendar reminders use a Google Calendar MCP server.
 
 ---
 
@@ -24,6 +24,10 @@ It retrieves promotional emails via Gmail, classifies and extracts structured of
 mail-atlas/
   LICENSE                       ← Apache License 2.0
   README.md                     ← this file
+  mail-mcp-server/              ← provider-agnostic, read-only email MCP server (Node/TS)
+    README.md                   ← setup, providers, tools, security
+    plan.md                     ← design & roadmap
+    src/                        ← server, providers (imap/gmail/graph), normalize
   email-offer-agent/            ← the agent workspace (see its own README)
     README.md                   ← full setup & usage guide
     .env.example                ← environment variable template
@@ -77,9 +81,9 @@ Weekly Summary Agent            (on demand)
    cp .env.example .env
    ```
 
-   Review every value in `.env`, especially `DEFAULT_GMAIL_QUERY`, the confidence thresholds, and the safety flags (`ALLOW_EMAIL_MODIFICATION`, `ALLOW_EMAIL_DELETE`, `ALLOW_AUTO_SEND_EMAIL` — keep all three `false`).
+   Review every value in `.env`, especially the mail filters (`DEFAULT_MAIL_QUERY`, `DEFAULT_ALLOWED_SENDERS`, `DEFAULT_EMAIL_LOOKBACK_DAYS`), the confidence thresholds, and the safety flags (`ALLOW_EMAIL_MODIFICATION`, `ALLOW_EMAIL_DELETE`, `ALLOW_AUTO_SEND_EMAIL` — keep all three `false`). Provider credentials live in `mail-mcp-server/mail-mcp.config.json`.
 
-2. **Connect the Gmail and Google Calendar MCP servers** in your AI IDE. Use read-only scopes where possible. For a detailed Gmail MCP setup walkthrough, see [`email-offer-agent/docs/configure-gmail-mcp.md`](./email-offer-agent/docs/configure-gmail-mcp.md).
+2. **Connect the mail MCP server and a Google Calendar MCP server** in your AI IDE. Build and configure the bundled provider-agnostic email server per [`mail-mcp-server/README.md`](./mail-mcp-server/README.md) (choose IMAP, Gmail API, or Microsoft Graph; use read-only scopes). A legacy Gmail-hosted MCP walkthrough remains at [`email-offer-agent/docs/configure-gmail-mcp.md`](./email-offer-agent/docs/configure-gmail-mcp.md).
 
 3. **Run the workflow** by opening `email-offer-agent/instructions.md` in your AI IDE and asking the agent to process your promotional emails using the agents in `agents/`.
 

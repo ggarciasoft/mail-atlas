@@ -1,6 +1,11 @@
-# Configuring the Gmail MCP Server
+# Configuring the Gmail MCP Server (optional / legacy)
 
-This guide walks you through configuring the **Gmail [MCP](https://modelcontextprotocol.io/) server** so the
+> **Recommended path:** use the bundled provider-agnostic [`mail-mcp-server`](../../mail-mcp-server)
+> instead. It retrieves email over IMAP, the Gmail API, or Microsoft Graph through one read-only
+> tool surface, so you are not tied to Gmail. See [`mail-mcp-server/README.md`](../../mail-mcp-server/README.md).
+> This document is retained only for users who specifically want Google's hosted Gmail MCP.
+
+This guide walks you through configuring a **Gmail-hosted [MCP](https://modelcontextprotocol.io/) server** so the
 `email-offer-agent` can retrieve promotional emails. mail-atlas only ever **reads** email — use a
 **read-only** OAuth scope and never grant modify, send, or delete permissions.
 
@@ -85,7 +90,7 @@ Restart or reload the IDE after saving so the new server is picked up.
 
 1. Confirm the IDE lists the `gmail` MCP server as connected/authenticated.
 2. Run the **Email Retrieval Agent** (`agents/email-retrieval-agent.md`) with a restrictive query, for
-   example set `DEFAULT_GMAIL_QUERY=category:promotions newer_than:3d` and `MAX_EMAILS_PER_RUN=5` in `.env`.
+   example set `DEFAULT_MAIL_QUERY=category:promotions`, `DEFAULT_EMAIL_LOOKBACK_DAYS=3`, and `MAX_EMAILS_PER_RUN=5` in `.env`.
 3. You should see a small batch of promotional emails returned. If the agent reports that the Gmail MCP is
    unavailable, re-check the credentials and that the server appears connected in your IDE.
 

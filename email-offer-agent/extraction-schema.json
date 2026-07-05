@@ -18,7 +18,7 @@
   "properties": {
     "source_email_id": {
       "type": "string",
-      "description": "The unique message ID provided by the Gmail MCP (e.g. '18f3a2c1d4e5b6a7')."
+      "description": "The unique provider message ID provided by the mail MCP (e.g. '18f3a2c1d4e5b6a7')."
     },
     "sender": {
       "type": "string",

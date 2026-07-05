@@ -1,6 +1,6 @@
 # email-offer-agent
 
-A local AI agent workspace that retrieves promotional emails via Gmail, extracts structured offer data (including from embedded images), stores records in a local SQLite database, and optionally creates calendar events for upcoming deals.
+A local AI agent workspace that retrieves promotional emails via a **provider-agnostic mail MCP server** (`mail-mcp-server` — supports IMAP, Gmail API, and Microsoft Graph), extracts structured offer data (including from embedded images), stores records in a local SQLite database, and optionally creates calendar events for upcoming deals.
 
 > **This is not a web server, API, or frontend application.** It is a collection of agent instruction files, prompts, and configuration designed to be run inside an AI IDE (Cursor, GitHub Copilot) or any MCP-compatible agent runner.
 
@@ -17,7 +17,7 @@ email-offer-agent/
   extraction-schema.json       ← JSON schema for extracted offers
   validation-rules.md          ← validation rules applied before saving
   docs/
-    configure-gmail-mcp.md     ← step-by-step Gmail MCP setup guide
+    configure-gmail-mcp.md     ← legacy Gmail-hosted MCP setup (optional; see mail-mcp-server)
   agents/
     email-retrieval-agent.md
     offer-classification-agent.md
@@ -54,33 +54,41 @@ cp .env.example .env
 
 Open `.env` and review every value. Pay particular attention to:
 
-- `DEFAULT_GMAIL_QUERY` — the Gmail search filter applied to every run.
+- `DEFAULT_MAIL_QUERY`, `DEFAULT_ALLOWED_SENDERS`, `DEFAULT_EMAIL_LOOKBACK_DAYS` — the provider-neutral mail filters applied to every run.
 - `MIN_CONFIDENCE_TO_SAVE` and `MIN_CONFIDENCE_TO_CREATE_CALENDAR`.
 - `ALLOW_EMAIL_MODIFICATION`, `ALLOW_EMAIL_DELETE`, `ALLOW_AUTO_SEND_EMAIL` — keep all three `false` for safety.
 
-### 2. Connect Gmail MCP
+> Provider selection and credentials (IMAP / Gmail API / Microsoft Graph) do **not** live in `.env`; they live in `mail-mcp-server/mail-mcp.config.json`.
 
-In your AI IDE, add the Gmail MCP server to your MCP configuration:
+### 2. Connect the mail MCP server
+
+Retrieval runs through the provider-agnostic [`mail-mcp-server`](../mail-mcp-server) at the repo root. Build it once, configure at least one account, then register it in your AI IDE over stdio:
+
+```bash
+cd ../mail-mcp-server
+npm install
+npm run build
+cp mail-mcp.config.example.json mail-mcp.config.json   # pick a provider + fill in ${ENV} secrets
+```
 
 ```json
 {
   "mcpServers": {
-    "gmail": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-gmail"],
+    "mail": {
+      "command": "node",
+      "args": ["mail-mcp-server/dist/index.js"],
       "env": {
-        "GMAIL_CLIENT_ID": "<your-oauth-client-id>",
-        "GMAIL_CLIENT_SECRET": "<your-oauth-client-secret>",
-        "GMAIL_REFRESH_TOKEN": "<your-refresh-token>"
+        "MAIL_MCP_CONFIG": "mail-mcp-server/mail-mcp.config.json",
+        "NODE_OPTIONS": "--use-system-ca"
       }
     }
   }
 }
 ```
 
-Obtain OAuth credentials from the [Google Cloud Console](https://console.cloud.google.com/) with the `https://www.googleapis.com/auth/gmail.readonly` scope only.
+The server exposes only read-only tools (`list_mailboxes`, `search_emails`, `get_email`, `get_attachment`). See [`mail-mcp-server/README.md`](../mail-mcp-server/README.md) for per-provider setup (IMAP app passwords, Gmail OAuth, Graph app registration).
 
-For detailed, step-by-step instructions on creating OAuth credentials, obtaining a refresh token, wiring up the MCP server in your IDE, and troubleshooting, see [`docs/configure-gmail-mcp.md`](./docs/configure-gmail-mcp.md).
+> **Gmail-specific setup (optional).** If you prefer Google's hosted Gmail MCP instead of `mail-mcp-server`, the legacy walkthrough is retained in [`docs/configure-gmail-mcp.md`](./docs/configure-gmail-mcp.md). The provider-agnostic server above is the recommended path.
 
 ### 3. Connect Calendar MCP
 
@@ -119,7 +127,7 @@ Or run individual agents by opening their respective `.md` file and using it as 
 Before running with defaults, limit the agent to **5 emails** and use a restrictive query:
 
 1. Set `MAX_EMAILS_PER_RUN=5` in `.env`.
-2. Set `DEFAULT_GMAIL_QUERY=category:promotions newer_than:3d` to restrict the look-back window.
+2. Set `DEFAULT_EMAIL_LOOKBACK_DAYS=3` to restrict the look-back window (optionally `DEFAULT_MAIL_QUERY=category:promotions` if your provider supports it).
 3. Set `ASK_CONFIRMATION_BEFORE_CALENDAR_EVENTS=true` so the agent asks before creating any events.
 4. Run only the **Email Retrieval Agent** and **Offer Classification Agent** first — do not save to database yet.
 5. Review the classified output before enabling the full pipeline.

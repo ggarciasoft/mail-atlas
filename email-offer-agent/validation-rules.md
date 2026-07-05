@@ -81,7 +81,7 @@ Before saving a new offer:
 All agents must enforce the following at every step:
 
 1. **Never** delete, archive, send, forward, or modify emails.
-2. Only read emails matching the configured Gmail query, allowed senders, tags, dates, or categories.
+2. Only read emails matching the configured mail query, allowed senders, tags, dates, or categories.
 3. Personal emails (no promotional keywords, outside configured categories) must be **ignored**.
 4. Image analysis is only performed when `ANALYZE_EMAIL_IMAGES=true`.
 5. OCR or uncertain image extractions must lower the confidence score proportionally.
