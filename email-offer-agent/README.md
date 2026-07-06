@@ -28,6 +28,7 @@ mail-atlas/                         ← repo root
     extraction-schema.json
     validation-rules.md
     prompts/                        ← reusable task prompts
+    scripts/                        ← helper scripts agents run per step (see “Helper Scripts”)
     run/                            ← pipeline handoffs + step logs (gitignored)
     data/                           ← offers.sqlite (created at runtime)
     exports/                        ← offers.json, pending-calendar-events.json
@@ -164,6 +165,31 @@ Weekly Summary Agent (on demand)
 ```
 
 **Default run:** steps through Database Agent only. Calendar Agent runs only when opted in.
+
+---
+
+## Helper Scripts
+
+Each pipeline step has one canonical helper script under `scripts/`. Run them from the
+`email-offer-agent/` folder. Steps that are LLM-driven (retrieval, extraction) have no generic
+script — the agent uses the mail MCP tools and the matching prompt in `prompts/`.
+
+| Step | Agent | Script to run | Purpose |
+|---|---|---|---|
+| Retrieval | `email-retrieval-agent` | _none_ — mail MCP `search_emails` / `get_email` | Writes `run/retrieved-emails.json` |
+| Classification | `offer-classification-agent` | `node scripts/classify-emails.mjs` | Tag/category filter → `run/classified-offers.json` + `classification-log.json` |
+| Image prep | `image-analysis-agent` | `node scripts/enrich-html-image-urls.mjs` then `node scripts/fetch-image-urls.mjs` | Backfill remote `<img>` URLs, then download to base64 (only when `ANALYZE_EMAIL_IMAGES=true`) |
+| Extraction | `offer-extraction-agent` | _none_ — LLM-driven per `prompts/extract-offer.md` | Writes `run/extracted-offers.json` + `extraction-logs.json` |
+| Validation | `offer-validation-agent` | `node scripts/validate-offers.mjs` | Confidence gates + dedup → `run/validated-offers.json` + `validation-log.json` |
+| Database | `database-agent` | `node scripts/save-offers.mjs` | Persist `SAVE_ONLY` / `SAVE_AND_CALENDAR` rows to SQLite + write `exports/offers.json` + `database-log.json` |
+| Verify (optional) | — | `node scripts/verify-db.mjs` | Print DB row count + per-offer summary for spot checks |
+
+**Shared helpers** (imported by the scripts above — never run directly): `paths.mjs` resolves
+`.env` values and `run/` paths; `http-client.mjs` provides the TLS-aware fetch used by
+`fetch-image-urls.mjs`.
+
+**One-off example:** `apply-apap-image-extraction.mjs` contains sender-specific (APAP) banner
+extraction data and is kept only as a worked example — it is not part of the standard flow.
 
 ---
 

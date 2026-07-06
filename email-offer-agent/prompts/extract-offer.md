@@ -40,7 +40,7 @@ From the selected source, extract every field defined in `extraction-schema.json
 - **description**: secondary explanatory text
 - **discount_type**: `percentage | fixed_amount | cashback | points | free_item | financing | other`
 - **discount_value**: raw value string (e.g. `"20%"`, `"$10"`, `"500 points"`)
-- **valid_from / valid_until**: normalise all detected date strings to `YYYY-MM-DD`
+- **valid_from / valid_until**: normalise all detected date strings to `YYYY-MM-DD`. If `valid_from` cannot be determined from the email content, set it to `received_date`
 - **conditions**: fine print, asterisked terms, minimum spend requirements
 - **locations**: store names, regions, `"online only"`, `"in-store only"`
 - **url**: primary call-to-action link
@@ -70,6 +70,10 @@ Start from extraction method baseline (see `validation-rules.md` §9). Apply pen
 | `conditions` empty | −0.05 |
 | Conflicting date signals | −0.10 |
 | Multiple offers in one email | −0.05 each additional |
+
+### Step 4b — Multiple Offers
+
+If the email contains more than one distinct promotional offer (different products, discount values, or promotions), extract **each offer as a separate record** sharing the same `source_email_id`, `sender`, `subject`, and `received_date`. Apply the confidence penalty of −0.05 per additional offer beyond the first.
 
 ### Step 5 — Duplicate Key
 
@@ -102,37 +106,66 @@ Set `calendar_recommended = true` only if:
 
 ## Output Example
 
+Always return an **array** of offer records — one element per distinct offer found in the email.
+
 ```json
-{
-  "source_email_id": "18f3a2c1d4e5b6a7",
-  "sender": "deals@bestbuy.com",
-  "subject": "Flash Sale — 30% off laptops this weekend only",
-  "received_date": "2024-11-15",
-  "merchant": "Best Buy",
-  "offer_title": "30% off all laptops",
-  "description": "Save 30% on all laptops this weekend. Minimum $500 purchase required.",
-  "category": "retail",
-  "tags": ["sale", "discount"],
-  "valid_from": "2024-11-15",
-  "valid_until": "2024-11-17",
-  "discount_type": "percentage",
-  "discount_value": "30%",
-  "currency": "USD",
-  "conditions": ["Minimum $500 purchase"],
-  "locations": ["online"],
-  "url": "https://bestbuy.com/sale",
-  "extraction_method": "text",
-  "confidence": 0.91,
-  "calendar_recommended": true,
-  "calendar_reason": "High confidence and expiration date 2024-11-17 is present.",
-  "duplicate_key": "best buy|30% off all laptops|2024-11-17|deals@bestbuy.com"
-}
+[
+  {
+    "source_email_id": "18f3a2c1d4e5b6a7",
+    "sender": "deals@bestbuy.com",
+    "subject": "Flash Sale — 30% off laptops & TVs this weekend",
+    "received_date": "2024-11-15",
+    "merchant": "Best Buy",
+    "offer_title": "30% off all laptops",
+    "description": "Save 30% on all laptops this weekend. Minimum $500 purchase required.",
+    "category": "retail",
+    "tags": ["sale", "discount"],
+    "valid_from": "2024-11-15",
+    "valid_until": "2024-11-17",
+    "discount_type": "percentage",
+    "discount_value": "30%",
+    "currency": "USD",
+    "conditions": ["Minimum $500 purchase"],
+    "locations": ["online"],
+    "url": "https://bestbuy.com/sale",
+    "extraction_method": "text",
+    "confidence": 0.91,
+    "calendar_recommended": true,
+    "calendar_reason": "High confidence and expiration date 2024-11-17 is present.",
+    "duplicate_key": "best buy|30% off all laptops|2024-11-17|deals@bestbuy.com"
+  },
+  {
+    "source_email_id": "18f3a2c1d4e5b6a7",
+    "sender": "deals@bestbuy.com",
+    "subject": "Flash Sale — 30% off laptops & TVs this weekend",
+    "received_date": "2024-11-15",
+    "merchant": "Best Buy",
+    "offer_title": "20% off all TVs",
+    "description": "Save 20% on all TVs this weekend.",
+    "category": "retail",
+    "tags": ["sale", "discount"],
+    "valid_from": "2024-11-15",
+    "valid_until": "2024-11-17",
+    "discount_type": "percentage",
+    "discount_value": "20%",
+    "currency": "USD",
+    "conditions": [],
+    "locations": ["online"],
+    "url": "https://bestbuy.com/sale",
+    "extraction_method": "text",
+    "confidence": 0.86,
+    "calendar_recommended": true,
+    "calendar_reason": "High confidence and expiration date 2024-11-17 is present.",
+    "duplicate_key": "best buy|20% off all tvs|2024-11-17|deals@bestbuy.com"
+  }
+]
 ```
 
 ---
 
 ## Error Handling
 
-- If no extractable data is found → log `status: "error"`, skip record.
-- Multiple offers in one email → emit one record per offer.
+- If no extractable data is found → log `status: "error"`, return empty array `[]`.
+- Multiple offers in one email → emit one record per offer in the output array.
+- If `valid_from` is not present in the email content → use `received_date`.
 - Never invent field values — set to `null` and lower confidence if missing.
