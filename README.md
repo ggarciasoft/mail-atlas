@@ -1,5 +1,16 @@
 # mail-atlas
 
+[![License](https://img.shields.io/github/license/ggarciasoft/mail-atlas)](./LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![MCP](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-6366f1)](https://modelcontextprotocol.io/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![SQLite](https://img.shields.io/badge/SQLite-local%20storage-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Privacy](https://img.shields.io/badge/Privacy-local%20first-2ea44f)](#why-mail-atlas)
+[![Email](https://img.shields.io/badge/Email-read--only-f97316)](#why-mail-atlas)
+[![Cursor](https://img.shields.io/badge/Cursor-agent%20workspace-000000)](https://cursor.com/)
+[![Copilot](https://img.shields.io/badge/GitHub%20Copilot-custom%20agents-24292f?logo=githubcopilot&logoColor=white)](https://github.com/features/copilot)
+
 **mail-atlas** is a local, privacy-first AI agent workspace that turns your promotional inbox into structured, searchable offer data — without ever modifying, sending, or deleting your email.
 
 It retrieves promotional emails via a **local, read-only mail MCP server** (`mail-mcp-server`), classifies and extracts structured offer details (including data embedded in images), validates and scores them for confidence, and stores the results in a local SQLite database.
