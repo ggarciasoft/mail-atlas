@@ -1,6 +1,7 @@
 # mail-atlas
 
 [![License](https://img.shields.io/github/license/ggarciasoft/mail-atlas)](./LICENSE)
+[![Beta](https://img.shields.io/badge/status-beta-yellow)](https://github.com/ggarciasoft/mail-atlas)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![MCP](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-6366f1)](https://modelcontextprotocol.io/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -10,6 +11,8 @@
 [![Email](https://img.shields.io/badge/Email-read--only-f97316)](#why-mail-atlas)
 [![Cursor](https://img.shields.io/badge/Cursor-agent%20workspace-000000)](https://cursor.com/)
 [![Copilot](https://img.shields.io/badge/GitHub%20Copilot-custom%20agents-24292f?logo=githubcopilot&logoColor=white)](https://github.com/features/copilot)
+
+> ⚠️ **Beta:** This project is in early beta. The agent pipeline is prompt-heavy and **can consume a significant number of tokens per run** — especially with image analysis enabled or large email batches. Start small (`MAX_EMAILS_PER_RUN=5`) and review the [token usage notes](./email-offer-agent/README.md) before running at scale.
 
 **mail-atlas** is a local, privacy-first AI agent workspace that turns your promotional inbox into structured, searchable offer data — without ever modifying, sending, or deleting your email.
 
