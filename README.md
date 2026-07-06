@@ -47,6 +47,13 @@ mail-atlas/
     README.md
     server/                         ← Express + sql.js API over offers.sqlite
     src/                            ← React app (calendar view, list, filters)
+  sample/                           ← real pipeline output (emails, JSON, UI screenshots)
+    offers-samples.json
+    qik-sample.png
+    bhd-sample.png
+    apap-sample.png
+    dashboard-calendar-offers.png
+    dashboard-offer-detail.png
 ```
 
 The full setup guide and operational notes are in [`email-offer-agent/README.md`](./email-offer-agent/README.md).
@@ -123,6 +130,52 @@ Then open **http://localhost:5183**.
 > On Windows, if `npm install` fails with `UNABLE_TO_VERIFY_LEAF_SIGNATURE`, use the OS certificate store: `$env:NODE_OPTIONS="--use-system-ca"` before running `npm install` / `npm run dev`.
 
 Override the database path or API port with `OFFERS_DB_PATH` and `API_PORT`. See [`offers-web/README.md`](./offers-web/README.md) for full details.
+
+---
+
+## Samples
+
+The [`sample/`](./sample/) folder contains real output from a pipeline run against promotional emails from Dominican bank card programs — from raw inbox content through structured extraction to the browsing UI.
+
+### Source emails
+
+Three promotional emails were retrieved and processed:
+
+**Qik** — `promociones@mail.qik.com.do` — July cashback digest (HTML extraction)
+
+<img src="./sample/qik-sample.png" width="480" alt="Qik promotional email" />
+
+**BHD** — `info@bhd.com.do` — Listo Ferretería branch opening offer (mixed HTML + image analysis)
+
+<img src="./sample/bhd-sample.png" width="480" alt="BHD promotional email" />
+
+**APAP** — `noreply@apap.com.do` — “Padres Modo APAP” campaign (mixed HTML + image analysis)
+
+<img src="./sample/apap-sample.png" width="480" alt="APAP promotional email" />
+
+### Extracted offers
+
+[`sample/offers-samples.json`](./sample/offers-samples.json) contains **19 structured offer records** from those three emails:
+
+| Source | Offers | Extraction |
+| --- | ---: | --- |
+| Qik digest | 13 | `html` |
+| BHD — Listo Ferretería | 1 | `mixed` |
+| APAP — Padres Modo APAP | 5 | `mixed` |
+
+Merchants include Arajet, El Catador, Lacoste, Supermercados Nacional, Ferragamo, and others. Each record follows the shared extraction schema — merchant, title, discount type and value, validity dates, conditions, confidence score, and duplicate key.
+
+### Web UI
+
+The same offers, once saved to SQLite, appear in **offers-web**:
+
+**Calendar view** — active offers by day, with expiration markers
+
+<img src="./sample/dashboard-calendar-offers.png" width="640" alt="Calendar view with active offers" />
+
+**Offer detail drawer** — full record with conditions, locations, link, and source email
+
+<img src="./sample/dashboard-offer-detail.png" width="480" alt="Offer detail drawer" />
 
 ---
 

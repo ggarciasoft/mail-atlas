@@ -1,0 +1,678 @@
+[
+  {
+    "id": 1,
+    "source_email_id": "5",
+    "sender": "promociones@mail.qik.com.do",
+    "subject": "Las promociones de julio que papá va a aprovechar 💙  👔",
+    "received_date": "2026-07-02",
+    "merchant": "Arajet",
+    "offer_title": "20% de cashback en Arajet",
+    "description": "20% de cashback en Arajet pagando con Tarjeta de Crédito Qik o Qik Pro, del 1ro al 5 de julio.",
+    "category": "bank",
+    "tags": [
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-01",
+    "valid_until": "2026-07-05",
+    "discount_type": "cashback",
+    "discount_value": "20%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito Qik o Qik Pro.",
+      "Mínimo de consumo RD$15,000.",
+      "Tope de devolución Tarjeta Qik: RD$10,000. Tope de devolución Tarjeta Qik Pro: RD$12,000.",
+      "Verás el cashback reflejado a los 30 días de finalizar la promoción."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": null,
+    "extraction_method": "html",
+    "confidence": 0.83,
+    "duplicate_key": "arajet|20% de cashback en arajet|2026-07-05|promociones@mail.qik.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 2,
+    "source_email_id": "5",
+    "sender": "promociones@mail.qik.com.do",
+    "subject": "Las promociones de julio que papá va a aprovechar 💙  👔",
+    "received_date": "2026-07-02",
+    "merchant": "El Catador",
+    "offer_title": "15% de cashback en El Catador",
+    "description": "15% de cashback en El Catador (más 40% de descuento en productos seleccionados) pagando con Tarjeta de Crédito Qik o Qik Pro, del 2 al 5 de julio.",
+    "category": "bank",
+    "tags": [
+      "promociones",
+      "promocion",
+      "cashback",
+      "descuento"
+    ],
+    "valid_from": "2026-07-02",
+    "valid_until": "2026-07-05",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito Qik o Qik Pro.",
+      "Mínimo de consumo RD$2,000.",
+      "Tope de devolución Tarjeta Qik: RD$3,000. Tope de devolución Tarjeta Qik Pro: RD$5,000.",
+      "Verás el cashback reflejado a los 30 días de finalizar la promoción.",
+      "Incluye +40% de descuento en productos seleccionados."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": null,
+    "extraction_method": "html",
+    "confidence": 0.78,
+    "duplicate_key": "el catador|15% de cashback en el catador|2026-07-05|promociones@mail.qik.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 3,
+    "source_email_id": "5",
+    "sender": "promociones@mail.qik.com.do",
+    "subject": "Las promociones de julio que papá va a aprovechar 💙  👔",
+    "received_date": "2026-07-02",
+    "merchant": "Ferretería Ochoa",
+    "offer_title": "15% de cashback en Ferretería Ochoa",
+    "description": "15% de cashback en Ferretería Ochoa pagando con Tarjeta de Crédito Qik o Qik Pro, del 3 al 5 de julio.",
+    "category": "bank",
+    "tags": [
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-03",
+    "valid_until": "2026-07-05",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito Qik o Qik Pro.",
+      "Mínimo de consumo RD$3,000.",
+      "Tope de devolución Tarjeta Qik: RD$2,000. Tope de devolución Tarjeta Qik Pro: RD$4,000.",
+      "Verás el cashback reflejado a los 30 días de finalizar la promoción."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": null,
+    "extraction_method": "html",
+    "confidence": 0.78,
+    "duplicate_key": "ferretería ochoa|15% de cashback en ferretería ochoa|2026-07-05|promociones@mail.qik.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 4,
+    "source_email_id": "5",
+    "sender": "promociones@mail.qik.com.do",
+    "subject": "Las promociones de julio que papá va a aprovechar 💙  👔",
+    "received_date": "2026-07-02",
+    "merchant": "Ferretería Bellón",
+    "offer_title": "15% de cashback en Ferretería Bellón",
+    "description": "15% de cashback en Ferretería Bellón pagando con Tarjeta de Crédito Qik o Qik Pro, del 3 al 5 de julio.",
+    "category": "bank",
+    "tags": [
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-03",
+    "valid_until": "2026-07-05",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito Qik o Qik Pro.",
+      "Mínimo de consumo RD$3,000.",
+      "Tope de devolución Tarjeta Qik: RD$2,000. Tope de devolución Tarjeta Qik Pro: RD$4,000.",
+      "Verás el cashback reflejado a los 30 días de finalizar la promoción."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": null,
+    "extraction_method": "html",
+    "confidence": 0.78,
+    "duplicate_key": "ferretería bellón|15% de cashback en ferretería bellón|2026-07-05|promociones@mail.qik.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 5,
+    "source_email_id": "5",
+    "sender": "promociones@mail.qik.com.do",
+    "subject": "Las promociones de julio que papá va a aprovechar 💙  👔",
+    "received_date": "2026-07-02",
+    "merchant": "Aramco / Dunlop",
+    "offer_title": "15% de cashback en Aramco / Dunlop",
+    "description": "15% de cashback en Aramco / Dunlop pagando con Tarjeta de Crédito Qik o Qik Pro, del 9 al 15 de julio.",
+    "category": "bank",
+    "tags": [
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-09",
+    "valid_until": "2026-07-15",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito Qik o Qik Pro.",
+      "Mínimo de consumo RD$15,000.",
+      "Tope de devolución Tarjeta Qik: RD$4,000. Tope de devolución Tarjeta Qik Pro: RD$6,000.",
+      "Verás el cashback reflejado a los 30 días de finalizar la promoción."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": null,
+    "extraction_method": "html",
+    "confidence": 0.88,
+    "duplicate_key": "aramco / dunlop|15% de cashback en aramco / dunlop|2026-07-15|promociones@mail.qik.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 6,
+    "source_email_id": "5",
+    "sender": "promociones@mail.qik.com.do",
+    "subject": "Las promociones de julio que papá va a aprovechar 💙  👔",
+    "received_date": "2026-07-02",
+    "merchant": "Jumbo",
+    "offer_title": "15% de cashback en Jumbo",
+    "description": "15% de cashback en Jumbo pagando con Tarjeta de Crédito Qik o Qik Pro, del 10 al 12 de julio.",
+    "category": "bank",
+    "tags": [
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-10",
+    "valid_until": "2026-07-12",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito Qik o Qik Pro.",
+      "Mínimo de consumo RD$4,000.",
+      "Tope de devolución Tarjeta Qik: RD$4,000. Tope de devolución Tarjeta Qik Pro: RD$6,000.",
+      "Verás el cashback reflejado a los 30 días de finalizar la promoción."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": null,
+    "extraction_method": "html",
+    "confidence": 0.88,
+    "duplicate_key": "jumbo|15% de cashback en jumbo|2026-07-12|promociones@mail.qik.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 7,
+    "source_email_id": "5",
+    "sender": "promociones@mail.qik.com.do",
+    "subject": "Las promociones de julio que papá va a aprovechar 💙  👔",
+    "received_date": "2026-07-02",
+    "merchant": "Munich",
+    "offer_title": "15% de cashback en Munich",
+    "description": "15% de cashback en Munich pagando con Tarjeta de Crédito Qik o Qik Pro, del 10 al 25 de julio.",
+    "category": "bank",
+    "tags": [
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-10",
+    "valid_until": "2026-07-25",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito Qik o Qik Pro.",
+      "Mínimo de consumo RD$1,000.",
+      "Tope de devolución Tarjeta Qik: RD$1,000. Tope de devolución Tarjeta Qik Pro: RD$2,000.",
+      "Verás el cashback reflejado a los 30 días de finalizar la promoción."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": null,
+    "extraction_method": "html",
+    "confidence": 0.88,
+    "duplicate_key": "munich|15% de cashback en munich|2026-07-25|promociones@mail.qik.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 8,
+    "source_email_id": "5",
+    "sender": "promociones@mail.qik.com.do",
+    "subject": "Las promociones de julio que papá va a aprovechar 💙  👔",
+    "received_date": "2026-07-02",
+    "merchant": "Padel House Sport Gear",
+    "offer_title": "15% de cashback en Padel House Sport Gear",
+    "description": "15% de cashback en Padel House Sport Gear pagando con Tarjeta de Crédito Qik o Qik Pro, del 13 al 25 de julio.",
+    "category": "bank",
+    "tags": [
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-13",
+    "valid_until": "2026-07-25",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito Qik o Qik Pro.",
+      "Mínimo de consumo RD$1,000.",
+      "Tope de devolución Tarjeta Qik: RD$1,000. Tope de devolución Tarjeta Qik Pro: RD$2,000.",
+      "Verás el cashback reflejado a los 30 días de finalizar la promoción."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": null,
+    "extraction_method": "html",
+    "confidence": 0.88,
+    "duplicate_key": "padel house sport gear|15% de cashback en padel house sport gear|2026-07-25|promociones@mail.qik.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 9,
+    "source_email_id": "5",
+    "sender": "promociones@mail.qik.com.do",
+    "subject": "Las promociones de julio que papá va a aprovechar 💙  👔",
+    "received_date": "2026-07-02",
+    "merchant": "Licormart",
+    "offer_title": "15% de cashback en Licormart",
+    "description": "15% de cashback en Licormart pagando con Tarjeta de Crédito Qik o Qik Pro, del 16 al 20 de julio.",
+    "category": "bank",
+    "tags": [
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-16",
+    "valid_until": "2026-07-20",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito Qik o Qik Pro.",
+      "Mínimo de consumo RD$3,000.",
+      "Tope de devolución Tarjeta Qik: RD$2,000. Tope de devolución Tarjeta Qik Pro: RD$4,000.",
+      "Verás el cashback reflejado a los 30 días de finalizar la promoción."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": null,
+    "extraction_method": "html",
+    "confidence": 0.88,
+    "duplicate_key": "licormart|15% de cashback en licormart|2026-07-20|promociones@mail.qik.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 10,
+    "source_email_id": "5",
+    "sender": "promociones@mail.qik.com.do",
+    "subject": "Las promociones de julio que papá va a aprovechar 💙  👔",
+    "received_date": "2026-07-02",
+    "merchant": "KB Men",
+    "offer_title": "15% de cashback en KB Men",
+    "description": "15% de cashback en KB Men pagando con Tarjeta de Crédito Qik o Qik Pro, del 22 al 25 de julio.",
+    "category": "bank",
+    "tags": [
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-22",
+    "valid_until": "2026-07-25",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito Qik o Qik Pro.",
+      "Mínimo de consumo RD$1,000.",
+      "Tope de devolución Tarjeta Qik: RD$1,000. Tope de devolución Tarjeta Qik Pro: RD$2,000.",
+      "Verás el cashback reflejado a los 30 días de finalizar la promoción."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": null,
+    "extraction_method": "html",
+    "confidence": 0.88,
+    "duplicate_key": "kb men|15% de cashback en kb men|2026-07-25|promociones@mail.qik.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 11,
+    "source_email_id": "5",
+    "sender": "promociones@mail.qik.com.do",
+    "subject": "Las promociones de julio que papá va a aprovechar 💙  👔",
+    "received_date": "2026-07-02",
+    "merchant": "Supermix / Ferremix",
+    "offer_title": "15% de cashback en Supermix / Ferremix",
+    "description": "15% de cashback en Supermix / Ferremix pagando con Tarjeta de Crédito Qik o Qik Pro, del 24 al 26 de julio.",
+    "category": "bank",
+    "tags": [
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-24",
+    "valid_until": "2026-07-26",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito Qik o Qik Pro.",
+      "Mínimo de consumo RD$3,000.",
+      "Tope de devolución Tarjeta Qik: RD$2,000. Tope de devolución Tarjeta Qik Pro: RD$4,000.",
+      "Verás el cashback reflejado a los 30 días de finalizar la promoción."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": null,
+    "extraction_method": "html",
+    "confidence": 0.88,
+    "duplicate_key": "supermix / ferremix|15% de cashback en supermix / ferremix|2026-07-26|promociones@mail.qik.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 12,
+    "source_email_id": "5",
+    "sender": "promociones@mail.qik.com.do",
+    "subject": "Las promociones de julio que papá va a aprovechar 💙  👔",
+    "received_date": "2026-07-02",
+    "merchant": "Qik",
+    "offer_title": "15% de cashback por el fútbol",
+    "description": "15% de cashback con Tarjetas de Crédito Qik y Qik Pro durante la temporada de fútbol, del 11 de junio al 19 de julio de 2026.",
+    "category": "bank",
+    "tags": [
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-06-11",
+    "valid_until": "2026-07-19",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito Qik o Qik Pro.",
+      "Mínimo de consumo RD$3,000.",
+      "Tope de devolución Tarjeta Qik: RD$2,000. Tope de devolución Tarjeta Qik Pro: RD$4,000.",
+      "Verás el cashback reflejado a los 30 días de finalizar la promoción."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": null,
+    "extraction_method": "html",
+    "confidence": 0.85,
+    "duplicate_key": "qik|15% de cashback por el fútbol|2026-07-19|promociones@mail.qik.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 13,
+    "source_email_id": "5",
+    "sender": "promociones@mail.qik.com.do",
+    "subject": "Las promociones de julio que papá va a aprovechar 💙  👔",
+    "received_date": "2026-07-02",
+    "merchant": "Qik",
+    "offer_title": "10% de cashback en Clubes y Gimnasios (Qikers Pro)",
+    "description": "10% de cashback en Clubes y Gimnasios, beneficio exclusivo para Qikers Pro, del 3 de junio al 31 de agosto.",
+    "category": "bank",
+    "tags": [
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-06-03",
+    "valid_until": "2026-08-31",
+    "discount_type": "cashback",
+    "discount_value": "10%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito Qik o Qik Pro.",
+      "Verás el cashback reflejado a los 30 días de finalizar la promoción.",
+      "Beneficio exclusivo para clientes Qik Pro (Qikers Pro)."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": null,
+    "extraction_method": "html",
+    "confidence": 0.85,
+    "duplicate_key": "qik|10% de cashback en clubes y gimnasios (qikers pro)|2026-08-31|promociones@mail.qik.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 14,
+    "source_email_id": "4",
+    "sender": "info@bhd.com.do",
+    "subject": "🛠️ Nueva sucursal Listo Ferretería: 15% de devolución con tu Tarjeta de Crédito BHD",
+    "received_date": "2026-07-02",
+    "merchant": "Listo Ferretería",
+    "offer_title": "15% de devolución en Listo Ferretería (nueva sucursal San Vicente de Paul)",
+    "description": "15% de devolución al pagar con Tarjeta de Crédito y cuotas BHD en la nueva sucursal de Listo Ferretería San Vicente de Paul (Alma Rosa). Válido del 1 al 3 de julio de 2026.",
+    "category": "bank",
+    "tags": [
+      "devolucion",
+      "devolución",
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-01",
+    "valid_until": "2026-07-03",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Válido únicamente en la sucursal de Listo Ferretería San Vicente de Paul (Alma Rosa).",
+      "Participan consumos iguales o mayores a RD$5,000 realizados con tarjeta de crédito personal BHD.",
+      "Tope de devolución por cliente RD$4,000 sobre el total de consumos.",
+      "Participan consumos en cuotas.",
+      "La devolución será aplicada en el transcurso de 45 días posterior a la culminación de la promoción.",
+      "La tarjeta MI PAIS recibe 3% de descuento en caja + 2% de devolución adicional."
+    ],
+    "locations": [
+      "Sucursal Listo Ferretería San Vicente de Paul (Alma Rosa), República Dominicana"
+    ],
+    "url": "https://bhd.com.do/homepage-personal/otros-servicios/products/259",
+    "extraction_method": "mixed",
+    "confidence": 0.78,
+    "duplicate_key": "listo ferretería|15% de devolución en listo ferretería (nueva sucursal san vicente de paul)|2026-07-03|info@bhd.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 15,
+    "source_email_id": "6",
+    "sender": "noreply@apap.com.do",
+    "subject": "Esta semana es para celebrar a papá al Modo APAP 👏. Publicidad",
+    "received_date": "2026-07-03",
+    "merchant": "ConforMatic",
+    "offer_title": "15% de devolución en ConforMatic",
+    "description": "15% de devolución al pagar con Tarjeta de Crédito APAP en ConforMatic.",
+    "category": "bank",
+    "tags": [
+      "devolucion",
+      "devolución",
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-01",
+    "valid_until": "2026-07-04",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito APAP.",
+      "Campaña 'Padres Modo APAP'.",
+      "La mecánica de cada promoción puede variar según el comercio o la categoría participante."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": "https://www.apap.com.do/promociones/Promos-Julio-Web-2026.pdf",
+    "extraction_method": "mixed",
+    "confidence": 0.7,
+    "duplicate_key": "conformatic|15% de devolución en conformatic|2026-07-04|noreply@apap.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 16,
+    "source_email_id": "6",
+    "sender": "noreply@apap.com.do",
+    "subject": "Esta semana es para celebrar a papá al Modo APAP 👏. Publicidad",
+    "received_date": "2026-07-03",
+    "merchant": "Lacoste",
+    "offer_title": "15% de devolución en Lacoste",
+    "description": "15% de devolución al pagar con Tarjeta de Crédito APAP en Lacoste.",
+    "category": "bank",
+    "tags": [
+      "devolucion",
+      "devolución",
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-01",
+    "valid_until": "2026-07-29",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito APAP.",
+      "Campaña 'Padres Modo APAP'.",
+      "La mecánica de cada promoción puede variar según el comercio o la categoría participante.",
+      "Válido los días 1, 8, 15, 22 y 29 de julio de 2026."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": "https://www.apap.com.do/promociones/Promos-Julio-Web-2026.pdf",
+    "extraction_method": "mixed",
+    "confidence": 0.8,
+    "duplicate_key": "lacoste|15% de devolución en lacoste|2026-07-29|noreply@apap.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 17,
+    "source_email_id": "6",
+    "sender": "noreply@apap.com.do",
+    "subject": "Esta semana es para celebrar a papá al Modo APAP 👏. Publicidad",
+    "received_date": "2026-07-03",
+    "merchant": "Supermercados Nacional",
+    "offer_title": "15% de devolución en Supermercados Nacional",
+    "description": "15% de devolución al pagar con Tarjeta de Crédito APAP en Supermercados Nacional.",
+    "category": "bank",
+    "tags": [
+      "devolucion",
+      "devolución",
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-03",
+    "valid_until": "2026-07-05",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito APAP.",
+      "Campaña 'Padres Modo APAP'.",
+      "La mecánica de cada promoción puede variar según el comercio o la categoría participante."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": "https://www.apap.com.do/promociones/Promos-Julio-Web-2026.pdf",
+    "extraction_method": "mixed",
+    "confidence": 0.7,
+    "duplicate_key": "supermercados nacional|15% de devolución en supermercados nacional|2026-07-05|noreply@apap.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 18,
+    "source_email_id": "6",
+    "sender": "noreply@apap.com.do",
+    "subject": "Esta semana es para celebrar a papá al Modo APAP 👏. Publicidad",
+    "received_date": "2026-07-03",
+    "merchant": "Ferragamo",
+    "offer_title": "15% de devolución en Ferragamo",
+    "description": "15% de devolución al pagar con Tarjeta de Crédito APAP en Ferragamo.",
+    "category": "bank",
+    "tags": [
+      "devolucion",
+      "devolución",
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-03",
+    "valid_until": "2026-07-05",
+    "discount_type": "cashback",
+    "discount_value": "15%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito APAP.",
+      "Campaña 'Padres Modo APAP'.",
+      "La mecánica de cada promoción puede variar según el comercio o la categoría participante."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": "https://www.apap.com.do/promociones/Promos-Julio-Web-2026.pdf",
+    "extraction_method": "mixed",
+    "confidence": 0.7,
+    "duplicate_key": "ferragamo|15% de devolución en ferragamo|2026-07-05|noreply@apap.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  },
+  {
+    "id": 19,
+    "source_email_id": "6",
+    "sender": "noreply@apap.com.do",
+    "subject": "Esta semana es para celebrar a papá al Modo APAP 👏. Publicidad",
+    "received_date": "2026-07-03",
+    "merchant": "El Catador",
+    "offer_title": "20% de devolución en El Catador",
+    "description": "20% de devolución al pagar con Tarjeta de Crédito APAP en El Catador.",
+    "category": "bank",
+    "tags": [
+      "devolucion",
+      "devolución",
+      "promociones",
+      "promocion",
+      "cashback"
+    ],
+    "valid_from": "2026-07-02",
+    "valid_until": "2026-07-05",
+    "discount_type": "cashback",
+    "discount_value": "20%",
+    "currency": "DOP",
+    "conditions": [
+      "Aplica pagando con Tarjeta de Crédito APAP.",
+      "Campaña 'Padres Modo APAP'.",
+      "La mecánica de cada promoción puede variar según el comercio o la categoría participante."
+    ],
+    "locations": [
+      "República Dominicana"
+    ],
+    "url": "https://www.apap.com.do/promociones/Promos-Julio-Web-2026.pdf",
+    "extraction_method": "mixed",
+    "confidence": 0.7,
+    "duplicate_key": "el catador|20% de devolución en el catador|2026-07-05|noreply@apap.com.do",
+    "created_at": "2026-07-06 23:07:03"
+  }
+]
