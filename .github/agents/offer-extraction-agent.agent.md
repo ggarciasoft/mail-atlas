@@ -41,17 +41,13 @@ If `ANALYZE_EMAIL_IMAGES=true` and `inlineImages` is non-empty:
 
 ### Step 4 — Confidence Scoring
 
-Start with a base confidence from the extraction method cap (see `validation-rules.md` section 9), then adjust for missing fields, conflicting dates, and multiple offers per email.
+Start with a base confidence from the extraction method cap (see `validation-rules.md` section 8), then adjust for missing fields, conflicting dates, and multiple offers per email.
 
 ### Step 5 — Duplicate Key
 
 ```
 duplicate_key = lowercase(merchant) + "|" + lowercase(offer_title) + "|" + (valid_until or "nodate") + "|" + lowercase(sender)
 ```
-
-### Step 6 — Calendar Recommendation
-
-Set `calendar_recommended = true` if `confidence >= MIN_CONFIDENCE_TO_CREATE_CALENDAR` and `valid_until` is not null (or `REQUIRE_EXPIRATION_DATE_FOR_CALENDAR=false`). Otherwise set `calendar_recommended = false` and explain in `calendar_reason`.
 
 ## Output Format
 

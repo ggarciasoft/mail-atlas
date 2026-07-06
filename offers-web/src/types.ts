@@ -21,9 +21,6 @@ export type Offer = {
   url: string | null;
   extraction_method: string;
   confidence: number;
-  calendar_recommended: boolean;
-  calendar_reason: string | null;
-  calendar_event_id: string | null;
   duplicate_key: string;
   created_at: string;
 };
@@ -46,7 +43,6 @@ export type OfferFilters = {
   tags: string[];
   statuses: OfferStatus[];
   minConfidence: number;
-  calendarRecommendedOnly: boolean;
 };
 
 export type SortKey = "expiration" | "confidence" | "merchant";
@@ -59,7 +55,6 @@ export const DEFAULT_FILTERS: OfferFilters = {
   tags: [],
   statuses: [],
   minConfidence: 0,
-  calendarRecommendedOnly: false,
 };
 
 export const CATEGORY_COLORS: Record<string, string> = {

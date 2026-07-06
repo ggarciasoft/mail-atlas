@@ -27,7 +27,7 @@ SELECT
   id, merchant, offer_title, description, category, tags,
   valid_from, valid_until, discount_type, discount_value,
   currency, conditions_json, locations_json, url,
-  confidence, calendar_recommended, received_date
+  confidence, received_date
 FROM offers
 WHERE
   (valid_until IS NULL OR valid_until >= date('now'))

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Apply all validation rules from `validation-rules.md` to a set of extracted offer records. Determine whether each offer should be saved, saved without a calendar event, flagged as a duplicate, or discarded.
+Apply all validation rules from `validation-rules.md` to a set of extracted offer records. Determine whether each offer should be saved, flagged as a duplicate, or discarded.
 
 ---
 
@@ -10,9 +10,7 @@ Apply all validation rules from `validation-rules.md` to a set of extracted offe
 
 Variables used:
 - `MIN_CONFIDENCE_TO_SAVE` (default: `0.70`)
-- `MIN_CONFIDENCE_TO_CREATE_CALENDAR` (default: `0.85`)
 - `DEFAULT_CATEGORIES`
-- `REQUIRE_EXPIRATION_DATE_FOR_CALENDAR`
 
 ---
 
@@ -37,16 +35,14 @@ If a required field is missing:
 | Condition | Status |
 |---|---|
 | `confidence < MIN_CONFIDENCE_TO_SAVE` | `DISCARD` |
-| `MIN_CONFIDENCE_TO_SAVE <= confidence < MIN_CONFIDENCE_TO_CREATE_CALENDAR` | `SAVE_ONLY` |
-| `confidence >= MIN_CONFIDENCE_TO_CREATE_CALENDAR` | `SAVE_AND_CALENDAR` |
+| `confidence >= MIN_CONFIDENCE_TO_SAVE` | `SAVE` |
 
 ### Check 3 — Date Validation
 
 - All dates must match `YYYY-MM-DD`.
 - `valid_until` must not precede `received_date`.
 - `valid_from` must not follow `valid_until`.
-- If `valid_until` is in the past: lower confidence by `0.10`, set `calendar_recommended = false`.
-- If `REQUIRE_EXPIRATION_DATE_FOR_CALENDAR=true` and `valid_until` is null: set `calendar_recommended = false`.
+- If `valid_until` is in the past: lower confidence by `0.10`.
 
 ### Check 4 — Personal Email Guard
 
@@ -98,10 +94,10 @@ Query the database for an existing row with the same key. If found → mark `DUP
 [
   {
     "source_email_id": "18f3a2c1d4e5b6a7",
-    "validation_status": "SAVE_AND_CALENDAR",
+    "validation_status": "SAVE",
     "validation_notes": [
       "All required fields present.",
-      "Confidence 0.91 exceeds both thresholds.",
+      "Confidence 0.91 exceeds save threshold.",
       "valid_until 2024-11-17 is in the future.",
       "No duplicate found."
     ],

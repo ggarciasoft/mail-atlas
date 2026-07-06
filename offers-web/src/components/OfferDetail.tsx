@@ -60,11 +60,6 @@ export default function OfferDetail({ offer, onClose }: OfferDetailProps) {
             >
               {statusLabel(status)}
             </span>
-            {offer.calendar_recommended ? (
-              <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-medium text-amber-800">
-                Calendar recommended
-              </span>
-            ) : null}
           </div>
 
           <section className="space-y-2">
@@ -132,13 +127,6 @@ export default function OfferDetail({ offer, onClose }: OfferDetailProps) {
               >
                 {offer.url}
               </a>
-            </section>
-          ) : null}
-
-          {offer.calendar_reason ? (
-            <section className="space-y-2">
-              <h3 className="text-sm font-semibold text-slate-900">Calendar note</h3>
-              <p className="text-sm text-slate-600">{offer.calendar_reason}</p>
             </section>
           ) : null}
 

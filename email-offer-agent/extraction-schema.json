@@ -111,14 +111,6 @@
       "maximum": 1.0,
       "description": "Confidence score (0.0–1.0) indicating extraction reliability. Scores below MIN_CONFIDENCE_TO_SAVE must not be saved."
     },
-    "calendar_recommended": {
-      "type": "boolean",
-      "description": "Whether a calendar event should be created for this offer."
-    },
-    "calendar_reason": {
-      "type": "string",
-      "description": "Human-readable explanation of why a calendar event is or is not recommended."
-    },
     "duplicate_key": {
       "type": "string",
       "description": "Deduplication key built from merchant + offer_title + valid_until + sender. Used to prevent duplicate database rows."

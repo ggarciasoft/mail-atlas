@@ -6,7 +6,7 @@ Local read-only web UI for browsing promotional offers stored by the email-offer
 
 - **Calendar view** — see which offers are active on each day, with expiration markers
 - **List view** — card grid with sorting by expiration, confidence, or merchant
-- **Filters** — search, category, merchant, discount type, tags, status, confidence, calendar-recommended
+- **Filters** — search, category, merchant, discount type, tags, status, confidence
 - **Detail drawer** — full offer record including conditions, locations, and source email
 
 ## Prerequisites
@@ -70,4 +70,4 @@ The API reloads the database when the file changes (mtime check). Refresh the br
 
 ## Safety
 
-This app is **read-only**. It does not modify emails, calendar events, or the offers database.
+This app is **read-only**. It does not modify emails or the offers database.

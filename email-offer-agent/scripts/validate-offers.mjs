@@ -9,12 +9,7 @@ import { ROOT, loadEnv, runPath } from "./paths.mjs";
 const ROOT_DIR = ROOT;
 const env = loadEnv();
 const MIN_CONFIDENCE_TO_SAVE = parseFloat(env.MIN_CONFIDENCE_TO_SAVE ?? "0.70");
-const MIN_CONFIDENCE_TO_CREATE_CALENDAR = parseFloat(
-  env.MIN_CONFIDENCE_TO_CREATE_CALENDAR ?? "0.85"
-);
 const DEFAULT_CATEGORIES = (env.DEFAULT_CATEGORIES ?? "").split(",").map((s) => s.trim());
-const REQUIRE_EXPIRATION_DATE_FOR_CALENDAR =
-  (env.REQUIRE_EXPIRATION_DATE_FOR_CALENDAR ?? "true").toLowerCase() === "true";
 const DB_PATH = join(ROOT_DIR, env.LOCAL_DATABASE_PATH ?? "./data/offers.sqlite");
 
 const VALID_DISCOUNT_TYPES = [
@@ -138,23 +133,9 @@ function validateOffer(offer, ctx) {
     );
   }
   if (working.valid_until && working.valid_until < TODAY) {
-    notes.push(
-      `valid_until (${working.valid_until}) is in the past; calendar_recommended set to false.`
-    );
-    working.calendar_recommended = false;
-    working.calendar_reason = `Expiration date ${working.valid_until} is in the past.`;
+    notes.push(`valid_until (${working.valid_until}) is in the past.`);
   } else if (working.valid_until) {
     notes.push(`valid_until ${working.valid_until} is current or future.`);
-  }
-
-  if (REQUIRE_EXPIRATION_DATE_FOR_CALENDAR && !working.valid_until) {
-    working.calendar_recommended = false;
-    if (!working.calendar_reason) {
-      working.calendar_reason = "Expiration date not found; calendar event not recommended.";
-    }
-    notes.push(
-      "REQUIRE_EXPIRATION_DATE_FOR_CALENDAR=true and valid_until is null; calendar_recommended=false."
-    );
   }
 
   // Step 6 — Discount type validation
@@ -185,28 +166,11 @@ function validateOffer(offer, ctx) {
   }
 
   let validation_status;
-  const calendarEligible =
-    confidence >= MIN_CONFIDENCE_TO_CREATE_CALENDAR &&
-    working.calendar_recommended !== false &&
-    (!REQUIRE_EXPIRATION_DATE_FOR_CALENDAR || working.valid_until);
-
-  if (calendarEligible) {
-    validation_status = "SAVE_AND_CALENDAR";
-    working.calendar_recommended = true;
+  if (confidence >= MIN_CONFIDENCE_TO_SAVE) {
+    validation_status = "SAVE";
     notes.push(
-      `Confidence ${confidence.toFixed(2)} meets calendar threshold (${MIN_CONFIDENCE_TO_CREATE_CALENDAR}).`
+      `Confidence ${confidence.toFixed(2)} meets save threshold (${MIN_CONFIDENCE_TO_SAVE}).`
     );
-  } else if (confidence >= MIN_CONFIDENCE_TO_SAVE) {
-    validation_status = "SAVE_ONLY";
-    if (confidence >= MIN_CONFIDENCE_TO_CREATE_CALENDAR && !working.valid_until) {
-      notes.push(
-        `Confidence ${confidence.toFixed(2)} meets calendar threshold but valid_until missing; SAVE_ONLY.`
-      );
-    } else {
-      notes.push(
-        `Confidence ${confidence.toFixed(2)} meets save threshold (${MIN_CONFIDENCE_TO_SAVE}) but not calendar threshold (${MIN_CONFIDENCE_TO_CREATE_CALENDAR}).`
-      );
-    }
   }
 
   // Step 7 — Deduplication

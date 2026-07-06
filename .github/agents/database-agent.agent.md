@@ -16,20 +16,17 @@ Before any action, read and follow `email-offer-agent/instructions.md`. Work fro
 
 ## Database Schema
 
-On first run, create the `offers` table with columns: `id`, `source_email_id`, `sender`, `subject`, `received_date`, `merchant`, `offer_title`, `description`, `category`, `tags`, `valid_from`, `valid_until`, `discount_type`, `discount_value`, `currency`, `conditions_json`, `locations_json`, `url`, `extraction_method`, `confidence`, `calendar_recommended`, `calendar_reason`, `calendar_event_id`, `duplicate_key` (UNIQUE), `created_at`.
+On first run, create the `offers` table with columns: `id`, `source_email_id`, `sender`, `subject`, `received_date`, `merchant`, `offer_title`, `description`, `category`, `tags`, `valid_from`, `valid_until`, `discount_type`, `discount_value`, `currency`, `conditions_json`, `locations_json`, `url`, `extraction_method`, `confidence`, `duplicate_key` (UNIQUE), `created_at`.
 
 - `tags`, `conditions_json`, and `locations_json` store JSON-serialised arrays as TEXT.
-- `calendar_recommended` stores `1` (true) or `0` (false).
-- `calendar_event_id` is left `NULL` at insert time and populated later by the Calendar Agent.
 
 ## Insert Procedure
 
-For each validated offer with `validation_status` of `SAVE_AND_CALENDAR` or `SAVE_ONLY`:
+For each validated offer with `validation_status` of `SAVE`:
 
 1. Serialise `tags`, `conditions`, and `locations` arrays to JSON strings.
-2. Convert `calendar_recommended` boolean to `1` or `0`.
-3. Execute `INSERT OR IGNORE INTO offers (...)` with all fields.
-4. Log whether the row was inserted or ignored (duplicate at DB level).
+2. Execute `INSERT OR IGNORE INTO offers (...)` with all fields.
+3. Log whether the row was inserted or ignored (duplicate at DB level).
 
 ## JSON Export
 

@@ -85,10 +85,6 @@ export function applyFilters(offers: Offer[], filters: OfferFilters): Offer[] {
   const search = filters.search.trim().toLowerCase();
 
   return offers.filter((offer) => {
-    if (filters.calendarRecommendedOnly && !offer.calendar_recommended) {
-      return false;
-    }
-
     if (offer.confidence < filters.minConfidence) {
       return false;
     }
@@ -169,7 +165,6 @@ export function countActiveFilters(filters: OfferFilters): number {
   if (filters.tags.length) count += 1;
   if (filters.statuses.length) count += 1;
   if (filters.minConfidence > 0) count += 1;
-  if (filters.calendarRecommendedOnly) count += 1;
   return count;
 }
 

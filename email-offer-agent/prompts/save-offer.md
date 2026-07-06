@@ -44,9 +44,6 @@ CREATE TABLE IF NOT EXISTS offers (
   url                 TEXT,
   extraction_method   TEXT,
   confidence          REAL,
-  calendar_recommended INTEGER,
-  calendar_reason     TEXT,
-  calendar_event_id   TEXT,
   duplicate_key       TEXT    UNIQUE,
   created_at          TEXT    DEFAULT CURRENT_TIMESTAMP
 );
@@ -54,11 +51,10 @@ CREATE TABLE IF NOT EXISTS offers (
 
 ### Step 2 — Insert Records
 
-For each offer with `validation_status` in `["SAVE_AND_CALENDAR", "SAVE_ONLY"]`:
+For each offer with `validation_status` of `SAVE`:
 
 1. Serialise `tags`, `conditions`, and `locations` arrays to JSON strings.
-2. Convert `calendar_recommended` to `1` (true) or `0` (false).
-3. Execute:
+2. Execute:
 
 ```sql
 INSERT OR IGNORE INTO offers (
@@ -66,12 +62,11 @@ INSERT OR IGNORE INTO offers (
   merchant, offer_title, description, category,
   tags, valid_from, valid_until, discount_type,
   discount_value, currency, conditions_json, locations_json,
-  url, extraction_method, confidence, calendar_recommended,
-  calendar_reason, duplicate_key
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+  url, extraction_method, confidence, duplicate_key
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 ```
 
-4. Log the result: `inserted` or `ignored` (duplicate key conflict).
+3. Log the result: `inserted` or `ignored` (duplicate key conflict).
 
 ### Step 3 — Update JSON Export
 
@@ -87,7 +82,7 @@ After all insertions:
 ```json
 [
   {
-    "validation_status": "SAVE_AND_CALENDAR",
+    "validation_status": "SAVE",
     "offer": {
       "source_email_id": "18f3a2c1d4e5b6a7",
       "sender": "deals@bestbuy.com",
@@ -108,8 +103,6 @@ After all insertions:
       "url": "https://bestbuy.com/sale",
       "extraction_method": "html",
       "confidence": 0.91,
-      "calendar_recommended": true,
-      "calendar_reason": "High confidence and expiry date present.",
       "duplicate_key": "best buy|30% off all laptops|2024-11-17|deals@bestbuy.com"
     }
   }

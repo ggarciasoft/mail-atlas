@@ -188,18 +188,6 @@ export default function FilterBar({
           className="w-full accent-sky-600"
         />
       </label>
-
-      <label className="flex items-center gap-2 text-sm text-slate-700">
-        <input
-          type="checkbox"
-          checked={filters.calendarRecommendedOnly}
-          onChange={(event) =>
-            patch({ calendarRecommendedOnly: event.target.checked })
-          }
-          className="rounded border-slate-300 text-sky-600 focus:ring-sky-500"
-        />
-        Calendar recommended only
-      </label>
     </aside>
   );
 }

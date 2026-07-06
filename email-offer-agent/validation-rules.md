@@ -1,6 +1,6 @@
 # Validation Rules
 
-These rules are applied by the **Offer Validation Agent** after extraction and before any record is saved. Calendar **creation** is separate: validation may set `calendar_recommended=true` or `SAVE_AND_CALENDAR`, but events are created only when `CREATE_CALENDAR_EVENTS=true` or the user opts in to the calendar step.
+These rules are applied by the **Offer Validation Agent** after extraction and before any record is saved.
 
 ---
 
@@ -9,11 +9,9 @@ These rules are applied by the **Offer Validation Agent** after extraction and b
 | Action | Required Minimum |
 |---|---|
 | Save offer to database | `MIN_CONFIDENCE_TO_SAVE` (default `0.70`) |
-| Create calendar event (eligibility tag) | `MIN_CONFIDENCE_TO_CREATE_CALENDAR` (default `0.85`) |
 
 - If `confidence < MIN_CONFIDENCE_TO_SAVE` → **discard** the offer and log the reason.
-- If `confidence >= MIN_CONFIDENCE_TO_SAVE` but `confidence < MIN_CONFIDENCE_TO_CREATE_CALENDAR` → **save** the offer but do **not** recommend a calendar event.
-- If `confidence >= MIN_CONFIDENCE_TO_CREATE_CALENDAR` → save the offer and set `calendar_recommended = true`.
+- If `confidence >= MIN_CONFIDENCE_TO_SAVE` → **save** the offer.
 
 ---
 
@@ -41,8 +39,7 @@ If any required field is missing, the agent must lower the confidence score by `
 - `received_date`, `valid_from`, and `valid_until` must match `YYYY-MM-DD` format.
 - `valid_until` must not be earlier than `received_date`.
 - `valid_from` must not be later than `valid_until` when both are present.
-- If `valid_until` is in the past (before today) and no other value information is present, lower confidence by `0.10` and flag `calendar_recommended = false`.
-- Calendar events **require** `valid_until` when `REQUIRE_EXPIRATION_DATE_FOR_CALENDAR=true`.
+- If `valid_until` is in the past (before today) and no other value information is present, lower confidence by `0.10`.
 
 ---
 
@@ -76,24 +73,7 @@ Before saving a new offer:
 
 ---
 
-## 7. Safety Rules
-
-All agents must enforce the following at every step:
-
-1. **Never** delete, archive, send, forward, or modify emails.
-2. Only read emails matching the configured mail query, allowed senders, tags, dates, or categories.
-3. Personal emails (no promotional keywords, outside configured categories) must be **ignored**.
-4. Image analysis is only performed when `ANALYZE_EMAIL_IMAGES=true`.
-5. Remote HTML image URLs may be downloaded for analysis when `ANALYZE_REMOTE_IMAGE_URLS=true`.
-6. OCR or uncertain image extractions must lower the confidence score proportionally.
-6. A calendar event must not be created unless:
-   - `confidence >= MIN_CONFIDENCE_TO_CREATE_CALENDAR`
-   - `valid_until` is present (when `REQUIRE_EXPIRATION_DATE_FOR_CALENDAR=true`)
-   - User confirmation is obtained (when `ASK_CONFIRMATION_BEFORE_CALENDAR_EVENTS=true`)
-
----
-
-## 8. Personal Email Guard
+## 7. Personal Email Guard
 
 An email is considered **personal** and must be skipped if it meets any of the following:
 
@@ -104,7 +84,7 @@ An email is considered **personal** and must be skipped if it meets any of the f
 
 ---
 
-## 9. Extraction Method Confidence Penalties
+## 8. Extraction Method Confidence Penalties
 
 | Extraction Method | Baseline Confidence Cap |
 |---|---|
@@ -117,7 +97,7 @@ When only image-based extraction is possible, the confidence score must not exce
 
 ---
 
-## 10. Error Handling
+## 9. Error Handling
 
 - Any validation failure must be logged with the email `source_email_id`, the field that failed, and the reason.
 - Agents must never crash silently. All errors must surface as structured log entries.

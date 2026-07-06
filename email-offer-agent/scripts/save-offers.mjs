@@ -14,7 +14,7 @@ const env = loadEnv();
 const DB_PATH = join(ROOT, env.LOCAL_DATABASE_PATH ?? "./data/offers.sqlite");
 const EXPORT_PATH = join(ROOT, env.EXPORT_JSON_PATH ?? "./exports/offers.json");
 
-const SAVE_STATUSES = new Set(["SAVE_AND_CALENDAR", "SAVE_ONLY"]);
+const SAVE_STATUSES = new Set(["SAVE", "SAVE_ONLY", "SAVE_AND_CALENDAR"]);
 const SKIP_STATUSES = new Set(["DISCARD", "DUPLICATE", "INVALID"]);
 
 const CREATE_TABLE_SQL = `
@@ -39,9 +39,6 @@ CREATE TABLE IF NOT EXISTS offers (
   url                 TEXT,
   extraction_method   TEXT,
   confidence          REAL,
-  calendar_recommended INTEGER,
-  calendar_reason     TEXT,
-  calendar_event_id   TEXT,
   duplicate_key       TEXT    UNIQUE,
   created_at          TEXT    DEFAULT CURRENT_TIMESTAMP
 );
@@ -53,9 +50,8 @@ INSERT OR IGNORE INTO offers (
   merchant, offer_title, description, category,
   tags, valid_from, valid_until, discount_type,
   discount_value, currency, conditions_json, locations_json,
-  url, extraction_method, confidence, calendar_recommended,
-  calendar_reason, duplicate_key
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+  url, extraction_method, confidence, duplicate_key
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 `;
 
 function ensureDirForFile(filePath) {
@@ -84,9 +80,6 @@ function rowToExport(row) {
     url: row.url,
     extraction_method: row.extraction_method,
     confidence: row.confidence,
-    calendar_recommended: row.calendar_recommended === 1,
-    calendar_reason: row.calendar_reason,
-    calendar_event_id: row.calendar_event_id,
     duplicate_key: row.duplicate_key,
     created_at: row.created_at,
   };
@@ -175,8 +168,6 @@ for (const entry of validated) {
       offer.url ?? null,
       offer.extraction_method ?? null,
       offer.confidence ?? null,
-      offer.calendar_recommended ? 1 : 0,
-      offer.calendar_reason ?? null,
       offer.duplicate_key
     );
 

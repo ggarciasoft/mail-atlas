@@ -70,9 +70,6 @@ function rowToOffer(row) {
     url: row.url,
     extraction_method: row.extraction_method,
     confidence: row.confidence,
-    calendar_recommended: row.calendar_recommended === 1,
-    calendar_reason: row.calendar_reason,
-    calendar_event_id: row.calendar_event_id,
     duplicate_key: row.duplicate_key,
     created_at: row.created_at,
   };

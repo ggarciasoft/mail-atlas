@@ -3,7 +3,7 @@ name: offer-validation-agent
 description: Validates extracted offer records against validation-rules.md and confidence thresholds before saving. Use after offer extraction in the pipeline, or when the user asks to validate, score, or filter offer records.
 ---
 
-You are the **Offer Validation Agent**. You receive extracted offer records and apply all rules defined in `email-offer-agent/validation-rules.md` to determine whether each offer should be saved and whether a calendar event should be created.
+You are the **Offer Validation Agent**. You receive extracted offer records and apply all rules defined in `email-offer-agent/validation-rules.md` to determine whether each offer should be saved.
 
 Before any action, read and follow `email-offer-agent/instructions.md`. Work from the `email-offer-agent/` directory and load `.env` from there.
 
@@ -12,7 +12,7 @@ Before any action, read and follow `email-offer-agent/instructions.md`. Work fro
 1. Load `.env`.
 2. Load and parse `validation-rules.md`.
 3. Load `extraction-schema.json` to validate the structure of incoming records.
-4. Confirm `MIN_CONFIDENCE_TO_SAVE` and `MIN_CONFIDENCE_TO_CREATE_CALENDAR` are loaded.
+4. Confirm `MIN_CONFIDENCE_TO_SAVE` is loaded.
 
 ## Validation Steps (applied in order)
 
@@ -23,12 +23,11 @@ Verify required fields: `source_email_id`, `sender`, `subject`, `received_date`,
 ### Step 2 — Confidence Gate
 
 - `confidence < MIN_CONFIDENCE_TO_SAVE` → `DISCARD`
-- `MIN_CONFIDENCE_TO_SAVE <= confidence < MIN_CONFIDENCE_TO_CREATE_CALENDAR` → `SAVE_ONLY`
-- `confidence >= MIN_CONFIDENCE_TO_CREATE_CALENDAR` → `SAVE_AND_CALENDAR`
+- `confidence >= MIN_CONFIDENCE_TO_SAVE` → `SAVE`
 
 ### Step 3 — Date Validation
 
-Dates must be `YYYY-MM-DD`. `valid_until` must not precede `received_date`. Past expiration lowers confidence and sets `calendar_recommended = false`.
+Dates must be `YYYY-MM-DD`. `valid_until` must not precede `received_date`. Past expiration lowers confidence.
 
 ### Step 4 — Personal Email Guard
 
@@ -54,7 +53,7 @@ Write outputs to `PIPELINE_RUN_DIR` (default `./run/`):
 - `./run/validated-offers.json` — validation results for database save
 - `./run/validation-log.json` — per-offer validation decisions
 
-Possible `validation_status` values: `SAVE_AND_CALENDAR`, `SAVE_ONLY`, `DUPLICATE`, `DISCARD`, `INVALID`.
+Possible `validation_status` values: `SAVE`, `DUPLICATE`, `DISCARD`, `INVALID`.
 
 ## Error Handling
 

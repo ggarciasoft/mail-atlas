@@ -12,38 +12,6 @@
         "NODE_OPTIONS": "--use-system-ca"
       },
       "envFile": "${workspaceFolder}/mail-mcp-server/.env"
-    },
-    "googleCalendar": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-google-calendar"
-      ],
-      "env": {
-        "GOOGLE_CLIENT_ID": "${input:google-client-id}",
-        "GOOGLE_CLIENT_SECRET": "${input:google-client-secret}",
-        "GOOGLE_REFRESH_TOKEN": "${input:google-refresh-token}"
-      }
     }
-  },
-  "inputs": [
-    {
-      "type": "promptString",
-      "id": "google-client-id",
-      "description": "Google OAuth Client ID"
-    },
-    {
-      "type": "promptString",
-      "id": "google-client-secret",
-      "description": "Google OAuth Client Secret",
-      "password": true
-    },
-    {
-      "type": "promptString",
-      "id": "google-refresh-token",
-      "description": "Google OAuth Refresh Token",
-      "password": true
-    }
-  ]
+  }
 }

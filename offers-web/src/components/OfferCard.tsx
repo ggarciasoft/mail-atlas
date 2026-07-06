@@ -30,14 +30,6 @@ export default function OfferCard({ offer, onSelect }: OfferCardProps) {
             {offer.offer_title}
           </p>
         </div>
-        {offer.calendar_recommended && (
-          <span
-            title="Calendar recommended"
-            className="shrink-0 text-lg leading-none text-amber-500"
-          >
-            ★
-          </span>
-        )}
       </div>
 
       <div className="mb-3 flex flex-wrap items-center gap-2">

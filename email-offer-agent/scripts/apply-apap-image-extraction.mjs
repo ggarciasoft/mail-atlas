@@ -22,8 +22,6 @@ function offer({
   description,
 }) {
   const discount_type = discount_value.includes("%") ? "cashback" : "other";
-  const expired = valid_until && valid_until < "2026-07-05";
-  const calendarEligible = !expired && valid_until;
   return {
     source_email_id: EMAIL_ID,
     sender: SENDER,
@@ -48,12 +46,6 @@ function offer({
     url: PDF_URL,
     extraction_method: "mixed",
     confidence: 0.86,
-    calendar_recommended: calendarEligible,
-    calendar_reason: calendarEligible
-      ? `Confidence 0.86 and expiration date ${valid_until} present (from promo banner).`
-      : expired
-        ? `Expiration date ${valid_until} is in the past.`
-        : "Expiration date not found.",
     duplicate_key: `${merchant.toLowerCase()}|${offer_title.toLowerCase()}|${valid_until || "nodate"}|${SENDER}`,
   };
 }

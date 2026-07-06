@@ -11,8 +11,6 @@ Extract a structured offer record from an email's text and/or HTML content. The 
 Variables used:
 - `ANALYZE_EMAIL_IMAGES` — if `true`, delegate image content to `prompts/analyze-email-images.md`
 - `MIN_CONFIDENCE_TO_SAVE`
-- `MIN_CONFIDENCE_TO_CREATE_CALENDAR`
-- `REQUIRE_EXPIRATION_DATE_FOR_CALENDAR`
 - `DEFAULT_TAGS`
 - `DEFAULT_CATEGORIES`
 
@@ -81,12 +79,6 @@ If the email contains more than one distinct promotional offer (different produc
 duplicate_key = lowercase(merchant) + "|" + lowercase(offer_title) + "|" + (valid_until or "nodate") + "|" + lowercase(sender)
 ```
 
-### Step 6 — Calendar Recommendation
-
-Set `calendar_recommended = true` only if:
-- `confidence >= MIN_CONFIDENCE_TO_CREATE_CALENDAR`
-- `valid_until` is not null (or `REQUIRE_EXPIRATION_DATE_FOR_CALENDAR=false`)
-
 ---
 
 ## Input Example
@@ -130,8 +122,6 @@ Always return an **array** of offer records — one element per distinct offer f
     "url": "https://bestbuy.com/sale",
     "extraction_method": "text",
     "confidence": 0.91,
-    "calendar_recommended": true,
-    "calendar_reason": "High confidence and expiration date 2024-11-17 is present.",
     "duplicate_key": "best buy|30% off all laptops|2024-11-17|deals@bestbuy.com"
   },
   {
@@ -154,8 +144,6 @@ Always return an **array** of offer records — one element per distinct offer f
     "url": "https://bestbuy.com/sale",
     "extraction_method": "text",
     "confidence": 0.86,
-    "calendar_recommended": true,
-    "calendar_reason": "High confidence and expiration date 2024-11-17 is present.",
     "duplicate_key": "best buy|20% off all tvs|2024-11-17|deals@bestbuy.com"
   }
 ]
