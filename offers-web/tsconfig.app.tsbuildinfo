@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/calendarview.tsx","./src/components/filterbar.tsx","./src/components/offercard.tsx","./src/components/offerdetail.tsx","./src/components/offerlist.tsx","./src/lib/offers.ts"],"version":"6.0.3"}

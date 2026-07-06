@@ -10,6 +10,8 @@ Analyze embedded images in a promotional email to extract offer data that may no
 
 Variables used:
 - `ANALYZE_EMAIL_IMAGES` — must be `true` to run this prompt
+- `ANALYZE_REMOTE_IMAGE_URLS` — when `true`, download `url`-only images before analysis
+- `MAX_IMAGE_DOWNLOAD_BYTES`, `IMAGE_DOWNLOAD_TIMEOUT_MS` — download limits
 
 Always check `ANALYZE_EMAIL_IMAGES` before proceeding. If it is `false`, return immediately:
 
@@ -21,7 +23,9 @@ Always check `ANALYZE_EMAIL_IMAGES` before proceeding. If it is `false`, return 
 
 ## Instructions
 
-You are the Image Analysis Agent. Follow `agents/image-analysis-agent.md` exactly.
+You are the Image Analysis Agent. Follow `.cursor/agents/image-analysis-agent.md` exactly.
+
+Before analyzing, ensure each remote image has been downloaded: run `scripts/fetch-image-urls.mjs` when images have `url` but no `data`, or download with `fetch` respecting size/timeout limits from `.env`.
 
 ### Step 1 — Filter Images
 
@@ -74,9 +78,10 @@ When `existingTextExtraction` is provided:
   "source_email_id": "18f3a2c1d4e5b6a7",
   "images": [
     {
-      "contentId": "banner1",
-      "mimeType": "image/png",
-      "data": "<base64-encoded-image>"
+      "contentId": "html-img-1",
+      "mimeType": "image/jpeg",
+      "url": "https://cdn.example.com/promo-banner.jpg",
+      "data": "<base64-after-download>"
     }
   ],
   "existingTextExtraction": {
@@ -116,7 +121,7 @@ When `existingTextExtraction` is provided:
 
 ## Error Handling
 
-- Invalid base64 image data → log error for that image, continue.
+- Invalid base64 or failed URL download → log error for that image, continue.
 - All images skipped → return `image_confidence: 0.0` and `extracted_fields: {}`.
 - Ambiguous text → set field to `null`, note the ambiguity, do not guess.
 

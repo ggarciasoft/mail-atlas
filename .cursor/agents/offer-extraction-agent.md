@@ -33,7 +33,8 @@ Parse the selected source and extract: merchant name, offer title, description, 
 ### Step 3 — Image Delegation (if applicable)
 
 If `ANALYZE_EMAIL_IMAGES=true` and `inlineImages` is non-empty:
-- Pass images to the **image-analysis-agent** subagent.
+- When any image has a `url` without `data` and `ANALYZE_REMOTE_IMAGE_URLS=true`, run `scripts/fetch-image-urls.mjs` on `./run/classified-offers.json` first.
+- Pass images to the **image-analysis-agent** subagent (embedded base64 and downloaded URL images).
 - Merge image-extracted fields. Prefer text/HTML values over image values when both are present.
 - Do not add `promo_code` as a top-level field (schema sets `additionalProperties: false`); fold it into `conditions` or `description`.
 - Update `extraction_method` to `"mixed"` if both sources contributed.

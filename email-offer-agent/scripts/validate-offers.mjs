@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { ROOT, loadEnv, runPath } from "./paths.mjs";
 
 const ROOT_DIR = ROOT;
+const env = loadEnv();
 const MIN_CONFIDENCE_TO_SAVE = parseFloat(env.MIN_CONFIDENCE_TO_SAVE ?? "0.70");
 const MIN_CONFIDENCE_TO_CREATE_CALENDAR = parseFloat(
   env.MIN_CONFIDENCE_TO_CREATE_CALENDAR ?? "0.85"

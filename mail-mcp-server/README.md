@@ -62,7 +62,10 @@ the `email-offer-agent` pipeline expects):
   "cc": [],
   "bodyText": "…",
   "bodyHtml": "…",
-  "inlineImages": [{ "contentId": "…", "mimeType": "image/png", "data": "<base64>" }],
+  "inlineImages": [
+    { "contentId": "…", "mimeType": "image/png", "data": "<base64>" },
+    { "contentId": "html-img-1", "mimeType": "image/jpeg", "url": "https://cdn.example.com/banner.jpg" }
+  ],
   "attachments": [{ "attachmentId": "…", "filename": "…", "mimeType": "…", "size": 12345 }],
   "headers": { "message-id": "…", "date": "…" }
 }

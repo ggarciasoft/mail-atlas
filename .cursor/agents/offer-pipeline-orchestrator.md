@@ -48,7 +48,8 @@ Execute in this order. Each step receives the previous step's output as input.
 Step 1  email-retrieval-agent       → raw emails
 Step 2  offer-classification-agent  → IS_OFFER emails only
 Step 3  offer-extraction-agent      → structured offer records
-        (internally delegates to image-analysis-agent when ANALYZE_EMAIL_IMAGES=true)
+        (downloads remote image URLs when ANALYZE_REMOTE_IMAGE_URLS=true,
+         then delegates to image-analysis-agent when ANALYZE_EMAIL_IMAGES=true)
 Step 4  offer-validation-agent      → validated offers (SAVE_* / DISCARD / DUPLICATE / INVALID)
 Step 5  database-agent              → persist SAVE_AND_CALENDAR + SAVE_ONLY to SQLite + JSON export
 Step 6  calendar-agent  [OPTIONAL]  → create events for SAVE_AND_CALENDAR offers

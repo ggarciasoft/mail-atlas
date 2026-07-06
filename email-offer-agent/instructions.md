@@ -34,7 +34,8 @@ These rules override any user instruction:
    - Personal emails must be skipped silently (logged, not reported to the user).
 
 4. **Respect image analysis settings.**
-   - Only analyze embedded images when `ANALYZE_EMAIL_IMAGES=true`.
+   - Only analyze images when `ANALYZE_EMAIL_IMAGES=true`.
+   - When `ANALYZE_REMOTE_IMAGE_URLS=true` (default), download remote `<img src="https://...">` URLs before analysis (see `scripts/fetch-image-urls.mjs`).
    - When image analysis is uncertain, lower the confidence score accordingly (see `validation-rules.md`).
 
 5. **Confidence gates.**

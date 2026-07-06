@@ -4,7 +4,7 @@
 
 It retrieves promotional emails via a **provider-agnostic mail MCP server** (supporting IMAP, Gmail API, and Microsoft Graph), classifies and extracts structured offer details (including data embedded in images), validates and scores them for confidence, stores the results in a local SQLite database, and can optionally create calendar events for offers that are about to expire.
 
-> **This is mostly an agent workspace, plus one small Node service.** The offer pipeline is a collection of agent instruction files, prompts, schemas, and configuration designed to run inside an AI IDE (such as Cursor or GitHub Copilot). Email retrieval is provided by the bundled [`mail-mcp-server`](./mail-mcp-server) (a read-only, provider-agnostic email [MCP](https://modelcontextprotocol.io/) server); calendar reminders use a separate Google Calendar MCP server and are **opt-in**.
+> **This is mostly an agent workspace, plus a couple of small Node services.** The offer pipeline is a collection of agent instruction files, prompts, schemas, and configuration designed to run inside an AI IDE (such as Cursor or GitHub Copilot). Email retrieval is provided by the bundled [`mail-mcp-server`](./mail-mcp-server) (a read-only, provider-agnostic email [MCP](https://modelcontextprotocol.io/) server); calendar reminders use a separate Google Calendar MCP server and are **opt-in**. A local, read-only web UI ([`offers-web`](./offers-web)) is included for browsing the saved offers with a calendar and filters.
 
 ---
 
@@ -15,7 +15,7 @@ It retrieves promotional emails via a **provider-agnostic mail MCP server** (sup
 - **Structured output** — every offer conforms to a shared JSON schema, so the data is consistent and easy to query.
 - **Confidence-gated** — low-confidence extractions are never saved, and calendar events are only suggested for high-confidence, dated offers.
 - **Calendar opt-in** — `CREATE_CALENDAR_EVENTS=false` by default; the pipeline saves offers without touching your calendar unless you enable it.
-- **Image-aware** — offers embedded inside promotional images can be extracted when image analysis is enabled (inline attachments only).
+- **Image-aware** — offers in embedded attachments and remote HTML banner URLs can be extracted when image analysis is enabled.
 
 ---
 
@@ -41,6 +41,10 @@ mail-atlas/
     data/
     exports/
     run/                            ← pipeline handoffs + step logs (gitignored)
+  offers-web/                       ← local read-only web UI (Vite + React + Express)
+    README.md
+    server/                         ← Express + sql.js API over offers.sqlite
+    src/                            ← React app (calendar, list, filters)
 ```
 
 The full setup guide and operational notes are in [`email-offer-agent/README.md`](./email-offer-agent/README.md).
@@ -104,6 +108,29 @@ Detailed steps, configuration tables, and **operational notes from real runs** (
 
 ---
 
+## Web UI (offers-web)
+
+After the pipeline has saved offers, browse them in a local, **read-only** web app. It reads live from `email-offer-agent/data/offers.sqlite` through a small Express + [sql.js](https://sql.js.org/) API — no email, calendar, or database is ever modified.
+
+- **Calendar view** — which offers are active on each day, with expiration markers
+- **List view** — card grid sortable by expiration, confidence, or merchant
+- **Filters** — search, status, category, merchant, discount type, tags, confidence, calendar-recommended
+- **Detail drawer** — full offer record including conditions, locations, link, and source email
+
+```bash
+cd offers-web
+npm install
+npm run dev          # API on :8787 + Vite on :5183
+```
+
+Then open **http://localhost:5183**.
+
+> On Windows, if `npm install` fails with `UNABLE_TO_VERIFY_LEAF_SIGNATURE`, use the OS certificate store: `$env:NODE_OPTIONS="--use-system-ca"` before running `npm install` / `npm run dev`.
+
+Override the database path or API port with `OFFERS_DB_PATH` and `API_PORT`. See [`offers-web/README.md`](./offers-web/README.md) for full details.
+
+---
+
 ## Safety Guarantees
 
 These rules override any user instruction and are enforced through `email-offer-agent/instructions.md`:
@@ -126,7 +153,7 @@ These rules override any user instruction and are enforced through `email-offer-
 - **JSON export:** `email-offer-agent/exports/offers.json` (`EXPORT_JSON_PATH`)
 - **Pending calendar:** `email-offer-agent/exports/pending-calendar-events.json` (when calendar is deferred)
 
-Schema: `.cursor/agents/database-agent.md`. Re-runs deduplicate by `duplicate_key`.
+Schema: `.cursor/agents/database-agent.md`. Re-runs deduplicate by `duplicate_key`. Browse the stored offers visually with the [web UI](#web-ui-offers-web).
 
 ---
 

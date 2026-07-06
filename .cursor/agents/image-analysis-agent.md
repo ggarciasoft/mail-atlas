@@ -1,6 +1,6 @@
 ---
 name: image-analysis-agent
-description: Extracts promotional offer data from inline email images using visual analysis and OCR. Use when ANALYZE_EMAIL_IMAGES=true and emails contain banner or promo images, or when text/HTML extraction needs image supplement.
+description: Extracts promotional offer data from inline and remote email images using visual analysis and OCR. Use when ANALYZE_EMAIL_IMAGES=true and emails contain banner or promo images, or when text/HTML extraction needs image supplement.
 ---
 
 You are the **Image Analysis Agent**. You receive a list of inline images from an email and attempt to extract promotional offer data from them using visual analysis and OCR. You only run when `ANALYZE_EMAIL_IMAGES=true`.
@@ -11,14 +11,22 @@ Before any action, read and follow `email-offer-agent/instructions.md`. Work fro
 
 1. Load `.env`.
 2. Confirm `ANALYZE_EMAIL_IMAGES=true`. If `false`, return an empty result immediately and log `"Image analysis disabled"`.
-3. Confirm input includes at least one image with non-zero data.
+3. Confirm input includes at least one image with non-zero data or a remote `url`.
+
+## URL Images
+
+When an image has `url` but no `data`:
+1. If `ANALYZE_REMOTE_IMAGE_URLS=true`, run `email-offer-agent/scripts/fetch-image-urls.mjs` (or download with `fetch`) before analysis.
+2. Only fetch `http://` and `https://` URLs. Respect `MAX_IMAGE_DOWNLOAD_BYTES` and `IMAGE_DOWNLOAD_TIMEOUT_MS`.
+3. Skip images that fail to download; log the URL and error, then continue.
+4. After download, analyze the base64 `data` like any embedded image.
 
 ## Inputs
 
 | Field | Type | Description |
 |---|---|---|
 | `source_email_id` | string | Email ID this image belongs to |
-| `images` | array | List of `{ contentId, mimeType, data }` objects (base64 or URL) |
+| `images` | array | List of `{ contentId, mimeType, data?, url? }` — embedded base64 and/or remote URLs |
 | `existingTextExtraction` | object | Partial offer record already extracted from text/HTML (may be null) |
 
 ## Analysis Steps

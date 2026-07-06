@@ -51,7 +51,7 @@ Before retrieving any email:
    - `received_date` (received date, normalised to `YYYY-MM-DD`)
    - `bodyText` (plain-text body, if available)
    - `bodyHtml` (HTML body, if available)
-   - `inlineImages` (list of base64-encoded or URL-referenced inline images)
+   - `inlineImages` (embedded base64 and remote `https://` URLs extracted from HTML `<img>` tags)
 
 5. Skip any email where:
    - The sender is in `DEFAULT_EXCLUDED_SENDERS`.

@@ -84,7 +84,8 @@ All agents must enforce the following at every step:
 2. Only read emails matching the configured mail query, allowed senders, tags, dates, or categories.
 3. Personal emails (no promotional keywords, outside configured categories) must be **ignored**.
 4. Image analysis is only performed when `ANALYZE_EMAIL_IMAGES=true`.
-5. OCR or uncertain image extractions must lower the confidence score proportionally.
+5. Remote HTML image URLs may be downloaded for analysis when `ANALYZE_REMOTE_IMAGE_URLS=true`.
+6. OCR or uncertain image extractions must lower the confidence score proportionally.
 6. A calendar event must not be created unless:
    - `confidence >= MIN_CONFIDENCE_TO_CREATE_CALENDAR`
    - `valid_until` is present (when `REQUIRE_EXPIRATION_DATE_FOR_CALENDAR=true`)

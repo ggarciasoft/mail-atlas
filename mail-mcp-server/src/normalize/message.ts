@@ -1,6 +1,7 @@
 import type { AddressObject, ParsedMail } from "mailparser";
 import type { AttachmentMeta, Email, InlineImage } from "../types.js";
 import { toReceivedDate } from "./date.js";
+import { extractHtmlImageUrls } from "./html-images.js";
 
 /** Extract the first email address from a mailparser AddressObject. */
 export function firstAddress(addr: AddressObject | AddressObject[] | undefined): string {
@@ -63,6 +64,19 @@ export function normalizeParsedMail(parsed: ParsedMail, ctx: NormalizeContext): 
     }
   }
 
+  const html = typeof parsed.html === "string" ? parsed.html : null;
+  const htmlImages = extractHtmlImageUrls(html);
+  const seenUrls = new Set(
+    inlineImages.map((img) => img.url?.toLowerCase()).filter(Boolean) as string[],
+  );
+  for (const img of htmlImages) {
+    const key = img.url?.toLowerCase();
+    if (key && !seenUrls.has(key)) {
+      inlineImages.push(img);
+      seenUrls.add(key);
+    }
+  }
+
   const sender = firstAddress(parsed.from);
 
   return {
@@ -76,7 +90,7 @@ export function normalizeParsedMail(parsed: ParsedMail, ctx: NormalizeContext): 
     to: allAddresses(parsed.to),
     cc: allAddresses(parsed.cc),
     bodyText: parsed.text ?? null,
-    bodyHtml: typeof parsed.html === "string" ? parsed.html : null,
+    bodyHtml: html,
     inlineImages,
     attachments,
     headers: flattenHeaders(parsed),

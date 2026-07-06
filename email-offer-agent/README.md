@@ -170,7 +170,10 @@ Weekly Summary Agent (on demand)
 | `MIN_CONFIDENCE_TO_SAVE` | `0.70` | Minimum score to persist an offer |
 | `MIN_CONFIDENCE_TO_CREATE_CALENDAR` | `0.85` | Minimum score to mark an offer calendar-eligible |
 | `REQUIRE_EXPIRATION_DATE_FOR_CALENDAR` | `true` | Offers without `valid_until` become `SAVE_ONLY` |
-| `ANALYZE_EMAIL_IMAGES` | `true` | Analyze inline attachments (not external image URLs) |
+| `ANALYZE_EMAIL_IMAGES` | `true` | Analyze promo images (embedded + remote URLs) |
+| `ANALYZE_REMOTE_IMAGE_URLS` | `true` | Download `<img src="https://...">` before analysis |
+| `MAX_IMAGE_DOWNLOAD_BYTES` | `5242880` | Max size per downloaded image (5 MB) |
+| `IMAGE_DOWNLOAD_TIMEOUT_MS` | `15000` | Per-image download timeout |
 | `MAX_EMAILS_PER_RUN` | `50` | Cap per run (mail MCP may clamp lower) |
 | `EXPORT_JSON_PATH` | `./exports/offers.json` | Canonical JSON export |
 | `PIPELINE_RUN_DIR` | `./run` | Step handoffs and logs (gitignored) |
@@ -218,8 +221,12 @@ These notes come from real pipeline runs and are meant to help the next operator
 
 ### Image analysis
 
-- **`ANALYZE_EMAIL_IMAGES=true`** only processes **inline attachments** (base64 embedded images passed by the mail MCP).
-- Promotional banners linked as external `<img src="https://...">` URLs are **not** analyzed automatically. Expiration dates that exist only in those images may be missed (e.g. some retailer promos).
+- **`ANALYZE_EMAIL_IMAGES=true`** analyzes promo banners from embedded attachments and remote HTML `<img src="https://...">` URLs.
+- The mail MCP server extracts remote image URLs into `inlineImages`. Before analysis, run `node scripts/enrich-html-image-urls.mjs` (for emails retrieved before that update) and `node scripts/fetch-image-urls.mjs` to download URL images to base64.
+- Tracking pixels, 1×1 spacers, and common social/icon URLs are filtered out automatically.
+- Set `ANALYZE_REMOTE_IMAGE_URLS=false` to skip downloading remote URLs (embedded images still work).
+- Tune `MAX_IMAGE_DOWNLOAD_BYTES` and `IMAGE_DOWNLOAD_TIMEOUT_MS` if large banners time out.
+- **HTTPS on Windows:** `fetch-image-urls.mjs` uses OS CA certificates (same approach as `mail-mcp-server`). Without that, HTTPS hosts like `mcusercontent.com` fail with `unable to verify the first certificate`. Plain `http://` banner URLs (some SendGrid CDNs) may still work without it.
 
 ### Calendar (opt-in)
 
