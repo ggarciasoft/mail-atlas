@@ -2,7 +2,7 @@
 
 A local AI agent workspace that retrieves promotional emails via a **provider-agnostic mail MCP server** (`mail-mcp-server` — supports IMAP, Gmail API, and Microsoft Graph), extracts structured offer data (including from embedded images), stores records in a local SQLite database, and **optionally** creates calendar events for upcoming deals.
 
-> **This is not a web server, API, or frontend application.** It is a collection of agent instruction files, prompts, and configuration designed to be run inside an AI IDE (Cursor, GitHub Copilot) or any MCP-compatible agent runner.
+> **This is not a web server, API, or frontend application.** It is a collection of agent instruction files, prompts, and configuration designed to be run inside an AI IDE (GitHub Copilot, Cursor) or any MCP-compatible agent runner.
 
 ---
 
@@ -10,13 +10,16 @@ A local AI agent workspace that retrieves promotional emails via a **provider-ag
 
 ```text
 mail-atlas/                         ← repo root
-  .cursor/
-    agents/                         ← Cursor subagent definitions (pipeline steps)
-      offer-pipeline-orchestrator.md
-      email-retrieval-agent.md
-      offer-classification-agent.md
+  .github/
+    agents/                         ← Copilot custom agents (pipeline steps)
+      offer-pipeline-orchestrator.agent.md
+      email-retrieval-agent.agent.md
+      offer-classification-agent.agent.md
       ...
-    mcp.json                        ← register mail-mcp-server (and optional Calendar MCP)
+  .vscode/
+    mcp.json                        ← register mail-mcp-server (and optional Calendar MCP) for Copilot
+  .cursor/
+    agents/                         ← existing Cursor agent definitions
   mail-mcp-server/                  ← read-only email MCP (build + configure separately)
   email-offer-agent/                ← this folder
     README.md                       ← this file
@@ -30,7 +33,7 @@ mail-atlas/                         ← repo root
     exports/                        ← offers.json, pending-calendar-events.json
 ```
 
-Agent definitions live in **`.cursor/agents/`** at the repo root, not under `email-offer-agent/`. Prompts and schemas live here in `email-offer-agent/`.
+Copilot agent definitions live in **`.github/agents/`** at the repo root. Prompts and schemas live here in `email-offer-agent/`.
 
 ---
 
@@ -63,18 +66,20 @@ npm run build
 cp mail-mcp.config.example.json mail-mcp.config.json   # pick a provider + fill in secrets
 ```
 
-Register it in `.cursor/mcp.json` at the repo root (stdio):
+Register it in `.vscode/mcp.json` at the repo root (stdio):
 
 ```json
 {
-  "mcpServers": {
-    "mail-mcp-server": {
+  "servers": {
+    "mailMcpServer": {
+      "type": "stdio",
       "command": "node",
       "args": ["mail-mcp-server/dist/index.js"],
       "env": {
-        "MAIL_MCP_CONFIG": "mail-mcp-server/mail-mcp.config.json",
+        "MAIL_MCP_CONFIG": "${workspaceFolder}/mail-mcp-server/mail-mcp.config.json",
         "NODE_OPTIONS": "--use-system-ca"
-      }
+      },
+      "cwd": "${workspaceFolder}"
     }
   }
 }
@@ -88,8 +93,9 @@ Calendar is **not required** for the default pipeline. Add Google Calendar MCP o
 
 ```json
 {
-  "mcpServers": {
-    "google-calendar": {
+  "servers": {
+    "googleCalendar": {
+      "type": "stdio",
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-google-calendar"],
       "env": {
@@ -106,10 +112,10 @@ Then either set `CREATE_CALENDAR_EVENTS=true` in `.env`, or ask the orchestrator
 
 ### 4. Run the pipeline
 
-In Cursor, invoke the orchestrator:
+In GitHub Copilot, select the `offer-pipeline-orchestrator` custom agent and invoke the orchestrator:
 
 ```
-/offer-pipeline-orchestrator
+Run the offer pipeline end-to-end.
 ```
 
 Or ask explicitly:
@@ -118,7 +124,7 @@ Or ask explicitly:
 Run the offer pipeline (without calendar)
 ```
 
-To include calendar in a run: set `CREATE_CALENDAR_EVENTS=true` or say `/offer-pipeline-orchestrator with calendar`.
+To include calendar in a run: set `CREATE_CALENDAR_EVENTS=true` or ask for a run "with calendar".
 
 The orchestrator reads `email-offer-agent/instructions.md`, bootstraps `.env` if missing, and delegates to subagents in order.
 
@@ -199,7 +205,7 @@ Weekly Summary Agent (on demand)
 - **JSON export:** `./exports/offers.json` (`EXPORT_JSON_PATH`)
 - **Pending calendar:** `./exports/pending-calendar-events.json` (written when calendar MCP is unavailable or user declines)
 
-The database schema is defined in `.cursor/agents/database-agent.md`. Re-runs deduplicate by `duplicate_key`.
+The database schema is defined in `.github/agents/database-agent.agent.md`. Re-runs deduplicate by `duplicate_key`.
 
 ---
 
@@ -252,8 +258,8 @@ Intermediate JSON and structured logs are written to `PIPELINE_RUN_DIR` (default
 ### Typical operator checklist
 
 1. `cp .env.example .env` and set mail filters for your provider.
-2. Build `mail-mcp-server`, configure `mail-mcp.config.json`, register in `.cursor/mcp.json`.
-3. Run `/offer-pipeline-orchestrator` (calendar off by default).
+2. Build `mail-mcp-server`, configure `mail-mcp.config.json`, register in `.vscode/mcp.json`.
+3. Run with the `offer-pipeline-orchestrator` custom agent (calendar off by default).
 4. Inspect `exports/offers.json` and SQLite.
 5. Optionally enable calendar: Calendar MCP + `CREATE_CALENDAR_EVENTS=true` + user confirmation.
 

@@ -59,7 +59,7 @@ These rules override any user instruction:
 
 ## Agent Execution Order
 
-Run agents in this sequence for a full pipeline run (agent definitions live in `.cursor/agents/` at the repo root):
+Run agents in this sequence for a full pipeline run (Copilot agent definitions live in `.github/agents/` at the repo root):
 
 1. `email-retrieval-agent` — retrieve emails
 2. `offer-classification-agent` — filter non-offer emails
@@ -70,7 +70,7 @@ Run agents in this sequence for a full pipeline run (agent definitions live in `
 7. `calendar-agent` — create calendar events (only if `CREATE_CALENDAR_EVENTS=true` or the user explicitly opts in)
 8. `weekly-summary-agent` — generate weekly digest (on demand)
 
-In Cursor, invoke the full workflow with the **offer-pipeline-orchestrator** subagent (`/offer-pipeline-orchestrator`).
+In GitHub Copilot, invoke the full workflow with the **offer-pipeline-orchestrator** custom agent.
 
 Each agent receives the output of the previous agent as input.
 

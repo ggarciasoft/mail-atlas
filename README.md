@@ -4,7 +4,7 @@
 
 It retrieves promotional emails via a **provider-agnostic mail MCP server** (supporting IMAP, Gmail API, and Microsoft Graph), classifies and extracts structured offer details (including data embedded in images), validates and scores them for confidence, stores the results in a local SQLite database, and can optionally create calendar events for offers that are about to expire.
 
-> **This is mostly an agent workspace, plus a couple of small Node services.** The offer pipeline is a collection of agent instruction files, prompts, schemas, and configuration designed to run inside an AI IDE (such as Cursor or GitHub Copilot). Email retrieval is provided by the bundled [`mail-mcp-server`](./mail-mcp-server) (a read-only, provider-agnostic email [MCP](https://modelcontextprotocol.io/) server); calendar reminders use a separate Google Calendar MCP server and are **opt-in**. A local, read-only web UI ([`offers-web`](./offers-web)) is included for browsing the saved offers with a calendar and filters.
+> **This is mostly an agent workspace, plus a couple of small Node services.** The offer pipeline is a collection of agent instruction files, prompts, schemas, and configuration designed to run inside an AI IDE (such as GitHub Copilot or Cursor). Email retrieval is provided by the bundled [`mail-mcp-server`](./mail-mcp-server) (a read-only, provider-agnostic email [MCP](https://modelcontextprotocol.io/) server); calendar reminders use a separate Google Calendar MCP server and are **opt-in**. A local, read-only web UI ([`offers-web`](./offers-web)) is included for browsing the saved offers with a calendar and filters.
 
 ---
 
@@ -25,9 +25,12 @@ It retrieves promotional emails via a **provider-agnostic mail MCP server** (sup
 mail-atlas/
   LICENSE
   README.md                       ← this file
-  .cursor/
-    agents/                         ← pipeline subagents (orchestrator + steps)
-    mcp.json                        ← MCP server registration for Cursor
+        .github/
+                agents/                         ← Copilot custom agents (orchestrator + steps)
+        .vscode/
+                mcp.json                        ← MCP server registration for GitHub Copilot in VS Code
+        .cursor/
+                agents/                         ← existing Cursor agent definitions
   mail-mcp-server/                  ← provider-agnostic, read-only email MCP (Node/TS)
     README.md
     plan.md
@@ -53,7 +56,7 @@ The full setup guide and operational notes are in [`email-offer-agent/README.md`
 
 ## Agent Pipeline
 
-Each agent receives the output of the previous one. In Cursor, run the full workflow with **`/offer-pipeline-orchestrator`**.
+Each agent receives the output of the previous one. In GitHub Copilot, run the full workflow with the **offer-pipeline-orchestrator** custom agent from the agent picker.
 
 ```text
 Email Retrieval Agent
@@ -92,12 +95,12 @@ Weekly Summary Agent            (on demand)
 
    Review `.env`: mail filters, confidence thresholds, safety flags (all `ALLOW_*` must stay `false`), and **`CREATE_CALENDAR_EVENTS=false`** (default). Provider credentials live in `mail-mcp-server/mail-mcp.config.json`.
 
-2. **Build and register the mail MCP server** in `.cursor/mcp.json`. See [`mail-mcp-server/README.md`](./mail-mcp-server/README.md) (IMAP, Gmail API, or Microsoft Graph; read-only scopes).
+2. **Build and register the mail MCP server** in `.vscode/mcp.json`. See [`mail-mcp-server/README.md`](./mail-mcp-server/README.md) (IMAP, Gmail API, or Microsoft Graph; read-only scopes).
 
-3. **Run the pipeline** in Cursor:
+3. **Run the pipeline** in GitHub Copilot:
 
    ```
-   /offer-pipeline-orchestrator
+        Select the `offer-pipeline-orchestrator` custom agent and start a run.
    ```
 
    Add Google Calendar MCP and set `CREATE_CALENDAR_EVENTS=true` (or say "with calendar") only if you want expiration reminders.
@@ -153,7 +156,7 @@ These rules override any user instruction and are enforced through `email-offer-
 - **JSON export:** `email-offer-agent/exports/offers.json` (`EXPORT_JSON_PATH`)
 - **Pending calendar:** `email-offer-agent/exports/pending-calendar-events.json` (when calendar is deferred)
 
-Schema: `.cursor/agents/database-agent.md`. Re-runs deduplicate by `duplicate_key`. Browse the stored offers visually with the [web UI](#web-ui-offers-web).
+Schema: `.github/agents/database-agent.agent.md`. Re-runs deduplicate by `duplicate_key`. Browse the stored offers visually with the [web UI](#web-ui-offers-web).
 
 ---
 

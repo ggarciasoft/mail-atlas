@@ -182,18 +182,20 @@ permission `Mail.Read`, and grant admin consent. `userId` is the mailbox to read
 
 ---
 
-## Register with an MCP client
+## Register with GitHub Copilot in VS Code
 
-The server speaks MCP over **stdio**. Example client config:
+The server speaks MCP over **stdio**. Add this to workspace `.vscode/mcp.json`:
 
 ```jsonc
 {
-  "mcpServers": {
-    "mail": {
+  "servers": {
+    "mailMcpServer": {
+      "type": "stdio",
       "command": "node",
       "args": ["mail-mcp-server/dist/index.js"],
+      "cwd": "${workspaceFolder}",
       "env": {
-        "MAIL_MCP_CONFIG": "mail-mcp-server/mail-mcp.config.json",
+        "MAIL_MCP_CONFIG": "${workspaceFolder}/mail-mcp-server/mail-mcp.config.json",
         "NODE_OPTIONS": "--use-system-ca",
         "IMAP_USER": "…",
         "IMAP_PASSWORD": "…"
