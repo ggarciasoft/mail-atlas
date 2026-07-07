@@ -10,6 +10,7 @@
 [![Email](https://img.shields.io/badge/Email-read--only-f97316)](#why-mail-atlas)
 [![Cursor](https://img.shields.io/badge/Cursor-agent%20workspace-000000)](https://cursor.com/)
 [![Copilot](https://img.shields.io/badge/GitHub%20Copilot-custom%20agents-24292f?logo=githubcopilot&logoColor=white)](https://github.com/features/copilot)
+[![Sponsor](https://img.shields.io/badge/Sponsor-ggarciasoft-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ggarciasoft)
 
 **mail-atlas** is a local, privacy-first AI agent workspace that turns your promotional inbox into structured, searchable offer data — without ever modifying, sending, or deleting your email.
 
@@ -196,6 +197,58 @@ The same offers, once saved to SQLite, appear in **offers-web**:
 - **JSON export:** `email-offer-agent/exports/offers.json` (`EXPORT_JSON_PATH`)
 
 Schema: `.github/agents/database-agent.agent.md`. Re-runs deduplicate by `duplicate_key`. Browse the stored offers visually with the [web UI](#web-ui-offers-web).
+
+---
+
+## Support
+
+If mail-atlas is useful to you, consider sponsoring development on GitHub:
+
+**[https://github.com/sponsors/ggarciasoft](https://github.com/sponsors/ggarciasoft)**
+
+Sponsorship helps keep the project maintained — mail providers, extraction quality, and the local-first tooling all take ongoing work.
+
+---
+
+## Contributing
+
+Contributions are welcome — bug reports, documentation fixes, provider support, UI polish, and pipeline improvements.
+
+### Ways to help
+
+- **Report issues** — open a [GitHub issue](https://github.com/ggarciasoft/mail-atlas/issues) with steps to reproduce, your provider (IMAP / Gmail / Graph), and relevant logs. Do not paste credentials or raw email content.
+- **Improve docs** — setup gotchas, provider notes, and operational tips belong in the READMEs under `email-offer-agent/`, `mail-mcp-server/`, and `offers-web/`.
+- **Submit pull requests** — keep changes focused; one logical change per PR when possible.
+
+### Development setup
+
+1. Fork and clone the repository.
+2. Create a branch from `main` for your change.
+3. Work in the area that matches your change:
+   - **`mail-mcp-server/`** — read-only email MCP (TypeScript, Node ≥ 20)
+   - **`email-offer-agent/`** — prompts, schemas, validation rules, helper scripts
+   - **`offers-web/`** — local read-only React + Express UI
+   - **`.github/agents/`** — Copilot custom agent definitions for the pipeline
+4. Run checks for the package you touched:
+
+   ```bash
+   # mail-mcp-server
+   cd mail-mcp-server && npm install && npm run build && npm test
+
+   # offers-web
+   cd offers-web && npm install && npm run build
+   ```
+
+5. Open a pull request with a clear description of the problem and how you solved it.
+
+### Guidelines
+
+- **Privacy first** — never commit `.env`, `mail-mcp.config.json`, API keys, or real inbox data. Use the examples in-repo and redact samples.
+- **Read-only email** — new mail MCP tools or behavior must not modify, send, delete, or forward email.
+- **Schema consistency** — offer changes should stay compatible with [`extraction-schema.json`](./email-offer-agent/extraction-schema.json) and [`validation-rules.md`](./email-offer-agent/validation-rules.md).
+- **License** — by contributing, you agree that your contributions are licensed under the [Apache License 2.0](./LICENSE).
+
+Questions or ideas before coding? Open an issue to discuss the approach.
 
 ---
 
