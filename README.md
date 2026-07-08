@@ -12,6 +12,7 @@
 [![Cursor](https://img.shields.io/badge/Cursor-agent%20workspace-000000)](https://cursor.com/)
 [![Copilot](https://img.shields.io/badge/GitHub%20Copilot-custom%20agents-24292f?logo=githubcopilot&logoColor=white)](https://github.com/features/copilot)
 [![Sponsor](https://img.shields.io/badge/Sponsor-ggarciasoft-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ggarciasoft)
+[![Landing page](https://img.shields.io/badge/pages-Atlas%20landing-4c8dff)](https://ggarciasoft.github.io/mail-atlas/)
 
 > ⚠️ **Beta:** This project is in early beta. The agent pipeline is prompt-heavy and **can consume a significant number of tokens per run** — especially with image analysis enabled or large email batches. Start small (`MAX_EMAILS_PER_RUN=5`) and review the [token usage notes](./email-offer-agent/README.md) before running at scale.
 
